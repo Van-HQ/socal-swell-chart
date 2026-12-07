@@ -498,7 +498,7 @@ function foot(){const mins=Math.round((Date.now()-DATA.at)/6e4),nb=DATA.buoys.fi
 /* ---------- Best tab: each spot's best stretch in the chosen range ---------- */
 const BEST=(()=>{const o={range:"3d",scope:"local"};try{Object.assign(o,JSON.parse(localStorage.getItem("swellchart.best")||"{}"))}catch(e){}if(!["today","3d","wknd"].includes(o.range))o.range="3d";if(!["fav","local","all"].includes(o.scope))o.scope="local";return o})();
 const saveBest=()=>{try{localStorage.setItem("swellchart.best",JSON.stringify(BEST))}catch(e){}};
-const BRANGE={today:"Today","3d":"Next 3 days",wknd:"Weekend"},BSCOPE={fav:"★ Favs",local:"Local",all:"All"};
+const BRANGE={today:"Today","3d":"Next 3 days",wknd:"Weekend"},BSCOPE={all:"All",fav:"★ Favs",local:"Local"};
 function bestScope(sc){BEST.scope=sc;saveBest();
   if(sc!=="local"||S.loc){if(sc==="local")computeLocal();render();return}
   S.locWait=true;render();const done=()=>{S.locWait=false;computeLocal();render()};
