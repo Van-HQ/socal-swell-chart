@@ -435,6 +435,32 @@ button.tile:disabled{cursor:default;opacity:.6}
   .legend .bar{width:140px}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+/* Spot page cards (matches iOS): every section in one card, a shade off the page, with a soft silver edge. */
+:root{--card:#fbf9f3;--edge:linear-gradient(135deg,#e3dcca,#d9d2c0 45%,#d3cbb7)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#17181a;--edge:linear-gradient(135deg,#4f5258,#33363a 45%,#2b2d31)}}
+:root[data-theme="dark"]{--card:#17181a;--edge:linear-gradient(135deg,#4f5258,#33363a 45%,#2b2d31)}
+.scard,.hcard,.tile{border:1px solid transparent;border-radius:16px;background:linear-gradient(var(--card),var(--card)) padding-box,var(--edge) border-box}
+.scard{padding:14px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.hcard{padding:14px}.hring::before{background:var(--card)}
+.sch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sch h3{margin:0;font:600 14px/1.2 var(--f-ui);color:var(--ink)}
+.smeta{font:400 11.5px/1 var(--f-ui);color:var(--muted);background:var(--raise);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.snote{margin:0;display:flex;gap:5px;align-items:flex-start;font-size:11.5px;line-height:1.4;color:var(--muted)}.snote svg{flex:none;width:11px;height:11px;margin-top:2px}
+.chl{display:flex;align-items:baseline;gap:6px;min-width:0}.chl b{font:600 19px/1.2 var(--f-ui);white-space:nowrap}.chl small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scard .steprow{margin-top:0}.scard .hours{margin:0 -6px}
+.scard .dstrip{align-items:flex-end}.dcol{flex:1;height:44px;position:relative;display:flex;align-items:flex-end}
+.dcol .dc{flex:1;height:auto;border-radius:3px;opacity:.75}.dcol.now .dc{opacity:1}
+.dcol.now::after{content:"";position:absolute;left:50%;top:3px;bottom:0;width:1.5px;margin-left:-.75px;background:var(--ink)}
+.dcol.now::before{content:"";position:absolute;left:50%;top:0;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--ink)}
+.scard .dleg{margin-top:0}
+.scard .bw{gap:0}
+.scard .bwc{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:12px 0}
+.scard .bwc:first-child{border-top:0;padding-top:2px}.scard .bwc>i{border-radius:2px}
+.bwo{margin:4px 0 2px;font:600 12px/1.2 var(--f-ui);color:var(--muted)}
+.scard .wfall{margin-top:10px}
+.wqh{display:flex;align-items:center;gap:7px;font-size:14px}.wqh svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.wqh b{font-weight:600}.wqh span{margin-left:auto;font-weight:600;font-size:13px;color:var(--ink)}.wqh.warn{color:var(--warn)}
+.wqbar{height:4px;border-radius:2px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}.wqbar i{display:block;height:100%;background:var(--warn);border-radius:2px}
 </style>
 </head>
 <body>
@@ -478,7 +504,7 @@ button.tile:disabled{cursor:default;opacity:.6}
 </div>
 <script>
 const LAND=[[-1213009,357000,31,-29,108,-152,0,-169,180,0,180,-84,180,-51,180,-34,216,-152,36,17,-36,51,72,17,180,-51,108,-85,144,-236,108,-34,288,-506,360,-321,288,-287,324,-287,252,0,180,-34,180,-118,360,34,216,-152,72,-135,108,-152,36,-338,72,34,72,-68,108,-219,36,-34,72,-68,-108,-34,-36,-84,-108,-17,-36,51,36,202,-72,152,-72,-320,-180,-439,-72,-136,-36,-236,108,-152,108,-101,252,-220,612,-236,252,-186,72,-17,36,51,0,84,36,51,252,-17,180,-17,108,-50,180,-152,72,-34,144,0,36,-51,72,-50,108,-321,36,-338,-36,-388,-72,-338,-252,-692,-36,-254,36,-84,144,34,72,-68,72,-152,72,-84,108,-34,72,-101,-36,-136,-36,-253,-72,-371,-108,-237,108,-152,108,-169,144,-219,-36,-253,-72,-203,-180,-304,-108,-270,-36,-152,0,-118,108,-118,144,-102,252,17,180,0,216,-135,216,-51,252,-135,180,-304,180,-405,180,-84,108,84,180,0,1332,169,1224,17,360,34,432,-135,540,33,144,-50,144,33,180,-118,72,0,72,-17,144,-84,36,-34,72,-17,72,17,108,0,108,-17,216,-135,108,-17,108,-118,36,17,216,0,108,-51,0,34,36,34,0,34,36,17,36,0,252,16,36,17,144,-17,360,-118,108,-34,108,-50,108,-17,144,0,36,34,36,17,72,33,0,17,36,34,0,17,108,34,216,33,180,-16,108,33,72,0,36,17,216,-17,144,-67,72,0,36,17,72,17,72,-51,180,-152,72,0,108,-51,36,-34,144,-16,72,-17,72,-17,36,-34,36,-34,36,-17,36,0,36,34,36,-17,36,-17,72,-50,108,-135,72,17,72,-34,108,-102,72,-67,108,-51,72,-84,36,-34,36,-17,36,17,72,17,36,-17,72,-34,72,-50,72,-68,108,-135,108,-51,72,-33,72,-51,108,-51,72,17,72,17,72,-68,108,-135,36,-101,36,-101,36,-17,-36,-68,36,-84,72,-135,108,-135,36,-135,72,-102,36,-84,36,-17,36,-34,36,-84,36,0,36,34,0,33,36,-17,36,-16,-36,-34,36,-17,72,-17,432,-253,252,-152,216,-68,36,51,-108,17,-72,17,0,33,36,0,144,-33,108,-34,288,-135,252,-34,288,-169,108,0,216,-67,216,-119,180,-33,72,17,72,-17,72,-34,108,0,108,-17,180,-17,108,-34,108,0,252,-135,216,-202,36,16,0,34,72,17,36,0,0,51,36,34,0,50,36,17,108,17,180,17,72,67,180,0,252,-33,144,33,108,-16,36,33,0,51,108,0,288,-17,288,-17,36,34,144,0,72,-17,144,34,108,-34,144,17,288,-169,324,-236,396,-490,180,-439,144,-321,108,-219,36,-68,36,-84,0,-186,-36,-118,-108,-85,-36,-67,-108,-68,-72,-101,72,-101,72,-85,36,-135,72,-17,36,-50,72,16,72,34,108,-34,108,-16,72,-85,252,-67,144,-51,144,-51,108,-67,108,50,36,0,-36,34,0,51,72,-17,0,84,-36,152,36,119,-36,67,72,-34,108,68,36,50,72,-16,72,33,108,17,108,17,72,-219,36,-68,72,51,0,-68,72,-84,108,0,-36,101,-36,101,-180,119,108,0,144,-68,108,68,216,-51,324,-152,288,-118,1116,-963,468,-270,504,-152,576,-321,468,-321,432,-439,180,-101,468,-219,144,-119,576,-506,864,-557,1476,-1689,396,-574,252,-726,108,-118,72,-169,72,-135,144,-845,36,-236,-36,-321,-72,-67,-72,50,-108,-135,36,-152,216,-388,36,-203,0,-169,-36,-456,36,-101,108,-169,72,-50,0,371,144,118,144,68,324,17,0,-118,108,-85,180,-118,144,-51,144,-185,0,-186,144,-321,0,-135,-108,-68,-108,68,-72,236,-108,220,-108,202,-108,102,-36,152,-180,84,-36,68,-144,0,-144,-68,-72,-101,36,-118,324,-17,252,-135,144,-237,144,-304,36,-219,0,-254,72,-287,0,-270,36,-219,0,-186,36,-169,108,-169,180,-337,144,-355,504,-912,144,-118,432,-101,180,-85,144,-135,108,-152,180,-405,180,-456,108,-625,0,-354,108,-220,252,-253,360,-85,360,-17,108,-118,36,-304,0,-253,180,-68,180,-16,252,-119,180,-202,180,-51,360,-67,108,-152,0,-203,-36,-203,-72,-304,-108,-185,-108,-186,-180,-101,-180,33,-288,169,-432,85,108,-135,252,-288,252,-16,144,-68,72,-51,144,-185,72,-186,-108,-270,-36,-169,-36,-152,216,-203,-252,0,-144,-33,36,0,-36,-102,72,-135,216,-152,72,-101,360,-270,7,-10,8099,0,0,42000,-55009,0],[-1186050,334766,36,-51,72,-50,36,-68,72,-67,36,-51,72,-17,0,-84,72,-17,72,-34,144,0,72,-34,72,0,72,-17,72,-50,36,17,72,-17,72,-17,72,-17,36,-34,0,-135,72,-152,36,-51,-36,-16,-72,-85,0,-34,-36,-101,72,-118,108,-135,72,-102,432,-67,108,34,360,0,108,-51,72,-17,108,-67,180,-68,144,17,0,51,108,33,-72,51,36,51,36,0,-72,168,-72,68,-72,0,-36,17,0,34,-36,101,-108,84,-144,102,-72,118,-36,0,-36,67,36,34,0,68,-36,34,-36,16,-72,0,-72,68,-72,-17,-252,118,-108,0,-36,17,-108,0,-36,34,-72,17,-72,51,-36,33,-36,-17,-36,68,-72,0,-36,-34,-36,-17,-36,-17,-36,17,-36,51,0,34,-72,33,-108,51,-72,68,-36,33,-72,68,-36,0,-72,-17,-144,-17,-72,17,-108,17,-72,-17,-108,17,-72,0],[-1199334,340608,36,-50,72,-17,36,34,72,-17,144,-68,108,-101,108,-68,0,-84,-108,-152,36,-68,0,-101,72,-118,108,-17,144,-101,108,17,144,-34,72,-68,180,34,108,-34,180,0,108,-17,72,51,108,0,216,-34,72,17,72,68,72,0,144,50,36,34,72,17,72,51,108,34,324,0,360,16,72,51,216,17,108,84,36,102,36,67,108,51,72,84,-108,68,-324,152,-108,-51,-108,-17,-216,-101,0,-101,-72,-85,-180,-67,-216,50,-108,-17,-108,34,-72,0,-72,85,-108,50,-72,85,-216,67,-36,-33,-72,67,-108,0,-72,34,-288,0,-180,-34,-180,34,-108,84,-216,68,-288,34,-180,0,-144,50,-36,-67,0,-51,-108,-68],[-1186086,330139,144,0,72,-101,72,-152,36,-203,180,-152,72,-84,36,-68,0,-185,108,-135,36,-17,144,-186,108,-84,0,-119,72,-152,108,-50,144,-68,252,-202,108,-17,108,-135,36,0,144,67,72,34,36,67,144,51,216,-84,144,17,-108,101,-216,203,-252,151,-432,338,-180,169,-144,68,-216,202,-108,169,-288,270,-72,169,-108,34,-36,135,0,51,-108,84,-144,-34,-36,68,-144,-51,0,-169],[-1202502,340017,144,-101,108,-34,72,-118,72,-34,108,-202,108,-85,36,-67,108,-152,216,-101,180,-102,108,-67,144,-17,0,67,72,68,216,0,108,51,216,16,288,203,216,68,288,0,0,118,-108,67,0,237,-288,-34,-252,101,-144,135,0,119,72,135,-36,84,-144,0,-144,-118,-216,-68,-396,68,-108,-17,-144,-84,-108,-85,-144,17,-144,-34,-180,51,-180,-17,-144,-68],[-1195806,332757,72,-102,0,-67,72,-68,0,-50,216,-152,216,-34,72,-68,144,0,72,-50,36,16,36,0,144,-33,36,17,108,0,108,33,72,0,72,34,0,85,-108,101,-180,152,-216,67,-36,34,-108,-17,-144,102,-216,101,-108,-51,-72,0,-108,-84,-144,67,-36,-33],[-1204482,340355,36,-50,72,-17,144,-34,72,67,108,0,108,-67,108,-17,108,-68,108,-16,108,33,432,0,0,85,-36,67,-72,68,-108,67,-72,17,-72,-33,-108,16,-72,51,72,68,-36,50,-36,68,-72,50,0,-50,-108,-102,-144,-67,-108,-34,-108,34,-216,-152,-108,-34],[-1182702,337282,108,51,72,33,0,102,36,34,36,-152,-144,-51,-36,-51,36,-84,144,-17,-36,84,108,51,-72,220,216,67,-36,84,-72,-16,-108,-34,-36,-34,-72,17,-108,-118,-36,-68,0,-118],[-1172550,324212,36,-101,36,-34,0,-84,36,-101,36,0,0,152,-36,101,-36,34,-72,33]];
-const BUILD="1796687901";
+const BUILD="1796688069";
 // Spot catalog, north to south. Each row:
 // [name, region, lat, lon, facing (deg the break looks toward), swell window key, gain, type, tide, size key, note]
 // Windows and sizes are named presets below. Gain scales the surf-height estimate (focus above 1, shelter below 1).
@@ -1236,7 +1262,7 @@ function fcChart(s){const T=DATA.times,W=372,H=176,x0=24,bw=(W-x0-4)/T.length,x=
     s.tide.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+(x(i)+bw/2).toFixed(1)+" "+ty(v).toFixed(1);pen=true});
     g+=`<path d="${d}" fill="none" stroke="var(--map-ink)" stroke-width="1.3"/><text x="${x0-4}" y="${t0+5}" font-size="9" text-anchor="end" fill="var(--muted)">${hi.toFixed(0)}</text><text x="${x0-4}" y="${t1+2}" font-size="9" text-anchor="end" fill="var(--muted)">${lo.toFixed(0)}</text>`}
   g+=`<line x1="${x(TI)+bw/2}" x2="${x(TI)+bw/2}" y1="18" y2="${H-14}" stroke="var(--ink)" stroke-width="1" opacity=".55"/><circle cx="${x(TI)+bw/2}" cy="${H-14}" r="2.5" fill="var(--ink)"/>`;
-  return`<div class="fc" id="fc" data-x0="${x0/W}" data-x1="${(W-4)/W}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seven-day surf height, rating and tide for ${esc(s.n)}">${g}</svg></div><p class="note" style="font-size:12px;margin-top:6px">Bars: surf height (ft), coloured by rating. Line: tide.</p>`}
+  return`<div class="fc" id="fc" data-x0="${x0/W}" data-x1="${(W-4)/W}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Seven-day surf height, rating and tide for ${esc(s.n)}">${g}</svg></div>`}
 function dayIdx(){const T=DATA.times,out=[];let i=0;while(i<T.length){const d=T[i].slice(0,10),idx=[];for(;i<T.length&&T[i].slice(0,10)===d;i++)idx.push(i);out.push({d,idx})}return out}
 const hourOf=k=>+DATA.times[k].slice(11,13);
 function rangeText(fs){const mn=Math.min(...fs),mx=Math.max(...fs);if(mx<1)return"Flat";const lo=Math.max(1,Math.round(mn*0.9)),hi=Math.max(lo+1,Math.round(mx*1.1));return`${lo}\u2013${hi} ft`}
@@ -1271,9 +1297,8 @@ function dayChart(s){const T=DATA.times,cur=T[TI].slice(0,10),ks=dayIdx().find(x
     g+=`<text x="${x0+8}" y="222" font-size="9.5" fill="var(--muted)">Tide (ft)</text><path d="${d}" fill="none" stroke="var(--map-ink)" stroke-width="1.6"/>`;
     for(const e of ex){const hh=+e.t.slice(11,13)+(+e.t.slice(14,16))/60,px=clamp(x(hh),26,W-26),py=ty(e.v);
       g+=`<line x1="${x(hh).toFixed(1)}" x2="${x(hh).toFixed(1)}" y1="${py.toFixed(1)}" y2="${t1+6}" stroke="var(--map-ink)" stroke-width=".8" opacity=".6"/><text x="${px.toFixed(1)}" y="${(py-15).toFixed(1)}" font-size="10" font-weight="600" text-anchor="middle" fill="var(--ink)">${e.t.slice(11,16)}</text><text x="${px.toFixed(1)}" y="${(py-4).toFixed(1)}" font-size="10" text-anchor="middle" fill="var(--muted)">${e.v.toFixed(1)} ft</text>`}}
-  const ci=ks.indexOf(TI);if(ci>=0)g=`<rect x="${x(ci).toFixed(1)}" y="2" width="${bw.toFixed(1)}" height="${H-22}" rx="3" fill="var(--ink)" opacity=".09"/>`+g;
-  return`<div class="fc" data-chart="1" data-i0="${ks[0]}" data-n="${n}" data-x0="${x0/W}" data-x1="${(W-4)/W}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly wave energy, rating, wind and tide for the selected day">${g}</svg></div>
-  <p class="note" style="font-size:12px;margin-top:6px">Bars: wave energy, coloured by rating.</p>`}
+  const ci=ks.indexOf(TI);if(ci>=0)g+=`<line x1="${xc(ci).toFixed(1)}" x2="${xc(ci).toFixed(1)}" y1="4" y2="${H-20}" stroke="var(--ink)" stroke-width="1" opacity=".55"/><circle cx="${xc(ci).toFixed(1)}" cy="4" r="2.5" fill="var(--ink)"/>`;
+  return`<div class="fc" data-chart="1" data-i0="${ks[0]}" data-n="${n}" data-x0="${x0/W}" data-x1="${(W-4)/W}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Hourly wave energy, rating, wind and tide for the selected day">${g}</svg></div>`}
 function spectra(s){const h=s.hr[TI],cs=h.cs.map((c,i)=>Object.assign({i,kj:waveKJ(c.h,c.p)},c));if(!cs.length)return`<p class="note">No swell reaching this point.</p>`;
   const R=58,C=75,mx=Math.max(...cs.map(c=>c.kj),1),pt=(deg,r)=>[C+r*Math.sin(deg*Math.PI/180),C-r*Math.cos(deg*Math.PI/180)];let g="";
   for(const [a,b] of s.w){const span=(b-a+360)%360,[x1,y1]=pt(a,R),[x2,y2]=pt(b,R);g+=`<path d="M${C} ${C}L${x1.toFixed(1)} ${y1.toFixed(1)}A${R} ${R} 0 ${span>180?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}Z" fill="var(--map-ink)" opacity=".13"/>`}
@@ -1283,8 +1308,7 @@ function spectra(s){const h=s.hr[TI],cs=h.cs.map((c,i)=>Object.assign({i,kj:wave
   const ws=s.wx.ws[TI],wd=s.wx.wd[TI];if(ws!=null){const [wx1,wy1]=pt(wd,R+1);g+=`<g transform="translate(${wx1.toFixed(1)},${wy1.toFixed(1)}) rotate(${Math.round(wd+180)}) scale(1.25)"><path d="M0 -7 L4.5 5 L0 2.5 L-4.5 5 Z" fill="#8fd19e" stroke="var(--panel)" stroke-width="1.6" stroke-linejoin="round" paint-order="stroke"/></g>`}
   return`<div class="spec"><div class="slist">${cs.map(c=>`<div class="srow"><svg class="arr" viewBox="-6 -6 12 12" aria-hidden="true"><g transform="rotate(${Math.round(c.d+180)})"><path d="M0 -5 L3.4 3.6 L0 1.8 L-3.4 3.6 Z" fill="${CCOL[c.i%3]}"/></g></svg><b>${c.h.toFixed(1)} ft</b><span>${Math.round(c.p)} s</span><span>${comp(c.d)} ${Math.round(c.d)}°</span><span class="num">${Math.round(c.kj)} kJ</span>
     <small>${c.k} · ${c.face<0.5?(c.p<5?"too short to surf":c.df<0.5?"blocked here":"under 1 ft here"):c.face.toFixed(1)+" ft faces here"}</small></div>`).join("")}</div>
-  <svg class="rose" viewBox="0 0 150 150" role="img" aria-label="Compass showing where each swell comes from, the spot's swell window, and the wind">${g}</svg></div>
-  <p class="note" style="font-size:12px;margin-top:6px">Wedges show where each swell comes from. Shaded: the spot's swell window. Arrow: wind, pointing the way it blows.</p>`}
+  <svg class="rose" viewBox="0 0 150 150" role="img" aria-label="Compass showing where each swell comes from, the spot's swell window, and the wind">${g}</svg></div>`}
 function windows(s){const T=DATA.times,out=[];let i=0;
   while(i<T.length){const day=T[i].slice(0,10);let best=null;let j=i;for(;j<T.length&&T[j].slice(0,10)===day;j++){if(j<NOWI||j+2>=T.length||T[j+2].slice(0,10)!==day)continue;if(!(s.wx.day[j]&&s.wx.day[j+2]))continue;
       const r=(s.hr[j].rate+s.hr[j+1].rate+s.hr[j+2].rate)/3;if(!best||r>best.r)best={r,j}}
@@ -1318,16 +1342,45 @@ function driftSection(s){if(!s.ok)return"";const cd=DATA.times[TI].slice(0,10),d
   const dr=ks.map(k=>({k,d:driftOf(s,s.hr[k])})),some=dr.filter(x=>x.d);
   const hl=k=>`${h12s(hourOf(k))}${ampm(hourOf(k))[0]}`,H=7;
   const now=driftOf(s,s.hr[TI]);
-  if(!some.length)return`<div><p class="lab" style="margin-bottom:8px">Current</p><div><p class="note" style="margin:0">Too small to push much sideways today.</p></div></div>`;
+  if(!some.length)return card("Current","",`<p class="note">Too small to push much sideways today.</p>`);
   const top=some.reduce((a,b)=>b.d.v>a.d.v?b:a),mx=top.d.lvl,hrs=some.filter(x=>x.d.lvl===mx);
   const take=mx===0?"Light rip all day.":`${DR_NM[mx]} rip${hrs.length===some.length?" all day":`, peaking around ${h12s(hourOf(top.k))} ${ampm(hourOf(top.k)).toUpperCase()}`}.`+(mx>=1?" Most likely near sandbars and channels.":"");
-  const bars=dr.map(x=>`<div class="dc ${x.d?["L","M","S"][x.d.lvl]:"F"}${x.k===TI?" now":""}" title="${hl(x.k)}: ${x.d?DR_NM[x.d.lvl].toLowerCase()+" ("+drv(x.d.v)+" m/s)":"flat"}"></div>`).join("");
+  // Bar height follows the level too (light, moderate, strong), so the strip reads without colour; the selected hour gets a line and dot.
+  const bars=dr.map(x=>`<div class="dcol${x.k===TI?" now":""}" title="${hl(x.k)}: ${x.d?DR_NM[x.d.lvl].toLowerCase()+" ("+drv(x.d.v)+" m/s)":"flat"}"><div class="dc ${x.d?["L","M","S"][x.d.lvl]:"F"}" style="height:${Math.round(40*(x.d?[0.35,0.65,1][x.d.lvl]:0.2))}px"></div></div>`).join("");
   const ax=dr.map(x=>`<span>${hourOf(x.k)%3===0?hl(x.k):""}</span>`).join("");
-  return`<div><p class="lab" style="margin-bottom:8px">Current</p><div><div class="dh"><b>${now?DR_NM[now.lvl]+" rip":"Flat, no rip"}${now?` <small>${drv(now.v)} m/s</small>`:""}</b><span>${fmt(TI)}</span></div>
-   <p class="note" style="margin:2px 0 10px">${take}</p>
-   <div class="dstrip">${bars}</div><div class="dax">${ax}</div>
-   <div class="dleg"><span><i class="L"></i>Light</span><span><i class="M"></i>Moderate</span><span><i class="S"></i>Strong</span></div>
-   <p class="note" style="font-size:12px;margin-top:6px">Estimated from wave height and the angle the swell meets the beach. Not a direct rip measurement.</p></div></div>`}
+  return card("Current",fmt(TI),`${now?cardHead(DR_NM[now.lvl]+" rip",drv(now.v)+" m/s"):cardHead("Flat, no rip")}<p class="note">${take}</p>
+   <div><div class="dstrip">${bars}</div><div class="dax">${ax}</div></div>
+   <div class="dleg"><span><i class="L"></i>Light</span><span><i class="M"></i>Moderate</span><span><i class="S"></i>Strong</span></div>`,"Estimated from wave height and swell angle, not measured.")}
+/* "Water quality" section (matches iOS, rain only on the web). County health advice: stay out of the ocean for 72 hours after
+   rain, because runoff carries bacteria. The wait starts when 0.1" falls within 24 hours, and runs from the last hour of that rain.
+   Hourly rain for the past 5 days and next 4 comes from Open-Meteo. Orange County's own beach status (ocbeachinfo.com) can't be read
+   from a web page (the site doesn't allow it), so the web app says so and points there. */
+const WQ={},WQ_TRIG=0.1,WQ_MEAS=0.01,WQ_WAIT=72*3600;
+function wqTimer(t,r,now){const roll=[];let sum=0;r.forEach((v,i)=>{sum+=v||0;if(i>=24)sum-=r[i-24]||0;roll.push(sum)});
+  const storm=i=>(r[i]||0)>=WQ_MEAS&&roll[i]>=WQ_TRIG-1e-9;let end=-1,last=-1;
+  for(let i=0;i<t.length;i++)if(t[i]<=now){if(storm(i))end=i;if((r[i]||0)>=WQ_MEAS)last=i}
+  const lastRain=last<0?null:t[last];if(end<0||t[end]+WQ_WAIT<=now)return{lastRain};
+  const ended=t[end],clears=ended+WQ_WAIT;let l72=0,reset=false;
+  for(let i=0;i<t.length;i++){if(t[i]<=now&&now-t[i]<WQ_WAIT)l72+=r[i]||0;if(t[i]>now&&t[i]<clears&&storm(i))reset=true}
+  return{lastRain,timer:{ended,clears,l72,reset}}}
+function loadWater(s){const c=WQ[s.n];if(c&&(c.busy||Date.now()-c.at<9e5))return;WQ[s.n]=Object.assign(c||{},{busy:true});
+  getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${s.la.toFixed(3)}&longitude=${s.lo.toFixed(3)}&hourly=precipitation&past_days=5&forecast_days=4&precipitation_unit=inch&timezone=${encodeURIComponent(TZ)}&timeformat=unixtime`)
+    .then(j=>{WQ[s.n]={at:Date.now(),t:j.hourly.time,r:j.hourly.precipitation}}).catch(()=>{WQ[s.n]={at:Date.now()-9e5+6e4,err:true};setTimeout(()=>{if(DATA&&S.sel===s.idx)render()},61e3)})
+    .finally(()=>{if(DATA&&S.sel===s.idx)render()})}
+const wqFmt=(sec,o)=>new Date(sec*1000).toLocaleString("en-US",Object.assign({timeZone:TZ},o));
+function waterSection(s){const c=WQ[s.n];if(!c||c.busy&&!c.t)loadWater(s);
+  const note=s.r==="oc"?"Rain only; the county's beach reports can't be read here, so check ocbeachinfo.com before going in.":"Rain only; county advisories and closures aren't checked here yet.";
+  if(!c||!c.at)return card("Water quality","",`<p class="note">Checking rain…</p>`);
+  if(Date.now()-c.at>=9e5)loadWater(s);
+  if(c.err)return card("Water quality","",`<p class="note">Couldn't load rain data. Trying again in a minute.</p>`,note);
+  const now=Date.now()/1000,w=wqTimer(c.t,c.r,now),meta="Checked "+wqFmt(c.at/1000,{hour:"numeric",minute:"2-digit"}),DROP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg>';
+  let body;
+  if(w.timer){const t=w.timer,mins=Math.ceil((t.clears-now)/60),left=mins>=60?`${Math.floor(mins/60)}h ${mins%60}m left`:`${mins}m left`,pc=clamp((now-t.ended)/WQ_WAIT,0,1);
+    body=`<div class="wqh warn">${DROP}<b>Rain advisory</b><span>${left}</span></div>
+    <div class="wqbar" role="progressbar" aria-label="72-hour wait, ${Math.round(pc*100)} percent done" aria-valuenow="${Math.round(pc*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(pc*100).toFixed(1)}%"></i></div>
+    <p class="note">${t.l72.toFixed(2)}" of rain in the last 72 hours. Clears ${wqFmt(t.clears,{weekday:"short",hour:"numeric"})}, 72 hours after the rain stopped. ${t.reset?"More rain is forecast, which may restart the wait.":"Dry forecast, so it won't reset."}</p>`}
+  else body=`<div class="wqh">${DROP}<b>No recent rain</b><span>${w.lastRain?"Last rain "+wqFmt(w.lastRain,{weekday:"short"}):"No rain in 5 days"}</span></div>`;
+  return card("Water quality",meta,body,note)}
 function summary(s,h,tide,trend,sst){const out=[],ws=s.wx.ws[TI],wd=s.wx.wd[TI];
   if(ws!=null)out.push(ws<4?`Light ${DIRW[comp(wd)]} wind`:`${Math.round(ws)} kt ${h.w.word.toLowerCase()} wind`);
   if(tide!=null)out.push(`${tide<1.5?"low":tide<4?"mid":"high"} tide ${trend}`.trim());
@@ -1367,8 +1420,8 @@ function bestWindowsView(s){
   for(const {d,idx} of days){if(top.some(w=>DATA.times[w.startIdx].slice(0,10)===d))continue;
     const w=bestWindows(s,1,[idx[0]])[0];if(!w||w.weak||s.hr[w.peakIdx].cls<2)continue;const p=tparts(DATA.times[w.startIdx]),c=s.hr[w.peakIdx].cls;
     rows.push(`<button class="bwr" data-time="${w.startIdx}"><b>${DOW[p.dow]}</b><span>${winRange(w)}</span><span class="r"><i class="dot" style="background:${rtCol(c)}"></i>${RT[c].n}</span></button>`)}
-  return`<div><p class="lab" style="margin-bottom:8px">${top[0].weak?"Best Windows (flat week)":"Best Windows"}</p><div class="bw">${top.map(w=>winCard(s,w)).join("")}</div></div>`+
-    (rows.length?`<div><p class="lab" style="margin-bottom:4px">Other options</p><div class="bwd">${rows.join("")}</div></div>`:"")}
+  return card("Best windows",top[0].weak?"Flat week":"This week",`<div class="bw">${top.map(w=>winCard(s,w)).join("")}</div>`+
+    (rows.length?`<div><p class="bwo">Other options</p><div class="bwd">${rows.join("")}</div></div>`:""))}
 /* Weather card: temperature, sky, rain, 3-hour strip, sunrise/sunset and UV for the selected day. */
 const wxI=(p,c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const SKY={sun:wxI('<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',"#e7c14a"),
@@ -1395,8 +1448,8 @@ function weatherCard(s){const w=s.wx;if(!w||!w.tp||w.tp[TI]==null)return"";
 /* "Score Calculation": splits the 10 - score gap between the factors in rateHour. The factors multiply, so each one's share of the loss
    is its log-share of the total (rows add up exactly and order does not matter). "Without" = score if that one factor were perfect. */
 const WHY=new Set();
-function whyScore(s){if(!s.ok)return"";const i=TI,h=s.hr[i],hd=`<p class="lab" style="margin-bottom:8px">Score Calculation · ${fmt(TI)}</p>`;
-  if(h.face<1)return`<div>${hd}<p class="note">Under 1 ft at the face, so it rates as Flat and there is no score to explain.</p></div>`;
+function whyScore(s){if(!s.ok)return"";const i=TI,h=s.hr[i];
+  if(h.face<1)return card("Score calculation",fmt(TI),`<p class="note">Under 1 ft at the face, so it rates as Flat and there is no score to explain.</p>`);
   const w=h.w,ws=s.wx.ws[i],wd=s.wx.wd[i],tide=h.tide,dom=h.dom,lo=s.sz[0],hi=s.sz[1];
   const per=dom?clamp((dom.p-6)/8,0,1)*0.8+0.2:0.2,fs=sizeScore(h.face,lo,hi),fw=0.25+0.75*w.q,fp=0.55+0.45*per,ft=tideScore(s.td,tide);
   const raw=10*fs*fw*fp*ft,cap=windCap(ws,w.d),rate=Math.min(cap,raw),fc=Math.min(1,cap/raw),sh=shown(rate),loss=10-rate;
@@ -1419,9 +1472,9 @@ function whyScore(s){if(!s.ok)return"";const i=TI,h=s.hr[i],hd=`<p class="lab" s
     const bars=`<span class="wn">${GN[x.k]}<b>${val}</b></span><span class="wt"><i style="left:0;width:${keep*10}%;background:${col};opacity:.85"></i>${z?"":`<i style="left:${keep*10}%;width:${(cum-keep)*10}%;background:${col};opacity:.28${big2?`;box-shadow:inset 0 0 0 1.5px ${col}`:""}"></i>`}</span><span class="wv${z?" z":""}">${z?"0":"\u2212"+x.loss.toFixed(1)}</span>`;cum=keep;
     return`<details class="wf" data-why="${x.k}"${on?" open":""}><summary>${bars}</summary>
     <div class="wx"><b>${x.k==="cap"?"Ceiling":GN[x.k]+" factor"} ${x.f>=0.995&&x.k==="cap"?"none":x.f.toFixed(2)}</b> \u00b7 ${d.inp}<br>${d.fm}${gain>=0.05?`<br><b>Without this:</b> ${shown(x.wo).toFixed(1)} instead of ${sh.toFixed(1)} (+${gain.toFixed(1)})`:""}<br><span class="tag">${d.src}</span></div></details>`}).join("");
-  return`<div>${hd}<div class="why"><div class="wtop"><span class="wsc">${sh.toFixed(1)}<small> / 10</small></span><span class="wbg">${big.loss>=0.3?`Held back by <b>${big.k==="cap"?"wind cap":NM[big.k].toLowerCase()}</b>`:"Nothing is holding it back"}</span></div>
+  return card("Score calculation",fmt(TI),`<div class="why"><div class="wtop"><span class="wsc">${sh.toFixed(1)}<small> / 10</small></span><span class="wbg">${big.loss>=0.3?`Held back by <b>${big.k==="cap"?"wind cap":NM[big.k].toLowerCase()}</b>`:"Nothing is holding it back"}</span></div>
   <div class="wfall">${rows}<div class="wf0 ws"><span class="wn">Score</span><span class="wt"><i style="left:0;width:${sh*10}%;background:${col}"></i></span><span class="wv">${sh.toFixed(1)}</span></div>
-  <div class="wfax"><span></span><div><span>0</span><span>5</span><span>10</span></div><span></span></div></div></div></div>`}
+  <div class="wfax"><span></span><div><span>0</span><span>5</span><span>10</span></div><span></span></div></div></div>`)}
 /* ---------- Wind check: live station observations vs each forecast model ---------- */
 const WMODELS=[["ncep_hrrr_conus","HRRR"],["ncep_nbm_conus","NBM"],["icon_seamless","ICON"],["gem_seamless","GEM"]];
 const OBS={};   // by forecast-point index: {at, st:[{id,n,mi,kn,dir,gust,age}], err}
@@ -1523,6 +1576,10 @@ function popRender(center){const s=S.sel!=null&&DATA?DATA.spots[S.sel]:null;if(!
   $("popt").textContent=tt;$("popseg").innerHTML=seg;b.innerHTML=html;b.classList.remove("flip");if(center){void b.offsetWidth;b.classList.add("flip")}
   const ps=b.querySelector(".pscroll");if(ps)ps.scrollLeft=center?Math.max(0,(TI+.5)*PW-ps.clientWidth/2):sx;
   b.scrollTop=center?0:sc}
+/* Spot page cards (matches iOS): a title with a time pill, an optional big number, the content, and a one-line note. */
+const INFO='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const card=(t,meta,body,note)=>`<section class="scard"><div class="sch"><h3>${t}</h3>${meta?`<span class="smeta">${meta}</span>`:""}</div>${body}${note?`<p class="snote">${INFO}<span>${note}</span></p>`:""}</section>`;
+const cardHead=(big,small)=>`<div class="chl"><b>${big}</b>${small?`<small>${small}</small>`:""}</div>`;
 function detail(s){const h=s.hr[TI];
   if(!s.ok)return`<div class="det"><button class="back" data-back="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All spots</button><h2>${esc(s.n)}</h2><p class="note">No wave data close enough to rate this spot.</p></div>`;
   const tide=h.tide,nx=s.tide&&s.tide[Math.min(TI+1,s.tide.length-1)],trend=tide==null||nx==null?"":nx>tide+0.05?"rising":nx<tide-0.05?"falling":"slack";
@@ -1542,10 +1599,12 @@ function detail(s){const h=s.hr[TI];
   </div>
   ${alertBanner(s.r)}
   <div><p class="lab" style="margin-bottom:8px">Forecast</p>${dayCards(s)}</div>
-  <div><p class="lab" style="margin-bottom:8px">Outlook · ${fmt(TI).split(" ")[0]}</p>${dayChart(s)}${modelSeg()}<div class="steprow"><div class="seg2" role="group" aria-label="Table interval"><button data-step="3" aria-pressed="${S.step===3}">3-hour</button><button data-step="1" aria-pressed="${S.step===1}">Hourly</button></div></div>${hourly(s)}</div>
-  <div><p class="lab" style="margin-bottom:8px">Swell Breakdown · ${fmt(TI)}</p>${spectra(s)}</div>
+  ${card("Outlook",fmt(TI),cardHead(Math.round(spotKJ(h))+" kJ",RT[h.cls].n)+dayChart(s),"Bar height is wave energy; colour is the rating.")}
+  ${card("Intraday forecast","",`<div class="steprow"><div class="seg2" role="group" aria-label="Table interval"><button data-step="3" aria-pressed="${S.step===3}">3-hour</button><button data-step="1" aria-pressed="${S.step===1}">Hourly</button></div><div class="seg2" role="group" aria-label="Scoring version"><button data-model="current" aria-pressed="${CUR}">Current</button><button data-model="original" aria-pressed="${!CUR}">Original</button></div></div>${hourly(s)}`)}
+  ${(()=>{const c0=h.cs[0];return card("Swell breakdown",fmt(TI),(c0?cardHead(`${c0.h.toFixed(1)} ft`,`${Math.round(c0.p)} s ${comp(c0.d)} ${Math.round(c0.d)}\u00b0 \u00b7 primary`):"")+spectra(s),c0?"Wedges: where each swell comes from. Shading: the swell window. Arrow: wind.":"")})()}
   ${driftSection(s)}
-  <div><p class="lab" style="margin-bottom:8px">7 Day Forecast</p>${fcChart(s)}</div>
+  ${waterSection(s)}
+  ${card("7-day forecast","",fcChart(s),"Bars: surf height, coloured by rating. Line: tide.")}
   ${bestWindowsView(s)}
   ${whyScore(s)}
   <p class="note">${esc(s.note)} Faces ${comp(s.f)}. Accepts swell from ${s.w.map(([a,b])=>`${comp(a)} to ${comp(b)}`).join(" and ")}; ideal faces ${s.sz[0]}–${s.sz[1]} ft.</p>
