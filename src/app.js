@@ -731,9 +731,9 @@ function loadWater(s){const c=WQ[s.n];if(c&&(c.busy||Date.now()-c.at<9e5))return
 const wqFmt=(sec,o)=>new Date(sec*1000).toLocaleString("en-US",Object.assign({timeZone:TZ},o));
 function waterSection(s){const c=WQ[s.n];if(!c||c.busy&&!c.t)loadWater(s);
   const note=s.r==="oc"?"Rain only; the county's beach reports can't be read here, so check ocbeachinfo.com before going in.":"Rain only; county advisories and closures aren't checked here yet.";
-  if(!c||!c.at)return card("Water quality","",`<p class="note">Checking rain…</p>`);
+  if(!c||!c.at)return card("Water Quality","",`<p class="note">Checking rain…</p>`);
   if(Date.now()-c.at>=9e5)loadWater(s);
-  if(c.err)return card("Water quality","",`<p class="note">Couldn't load rain data. Trying again in a minute.</p>`,note);
+  if(c.err)return card("Water Quality","",`<p class="note">Couldn't load rain data. Trying again in a minute.</p>`,note);
   const now=Date.now()/1000,w=wqTimer(c.t,c.r,now),meta="Checked "+wqFmt(c.at/1000,{hour:"numeric",minute:"2-digit"}),DROP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5s-6 6.6-6 11a6 6 0 0 0 12 0c0-4.4-6-11-6-11z"/></svg>';
   let body;
   if(w.timer){const t=w.timer,mins=Math.ceil((t.clears-now)/60),left=mins>=60?`${Math.floor(mins/60)}h ${mins%60}m left`:`${mins}m left`,pc=clamp((now-t.ended)/WQ_WAIT,0,1);
@@ -741,7 +741,7 @@ function waterSection(s){const c=WQ[s.n];if(!c||c.busy&&!c.t)loadWater(s);
     <div class="wqbar" role="progressbar" aria-label="72-hour wait, ${Math.round(pc*100)} percent done" aria-valuenow="${Math.round(pc*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(pc*100).toFixed(1)}%"></i></div>
     <p class="note">${t.l72.toFixed(2)}" of rain in the last 72 hours. Clears ${wqFmt(t.clears,{weekday:"short",hour:"numeric"})}, 72 hours after the rain stopped. ${t.reset?"More rain is forecast, which may restart the wait.":"Dry forecast, so it won't reset."}</p>`}
   else body=`<div class="wqh">${DROP}<b>No recent rain</b><span>${w.lastRain?"Last rain "+wqFmt(w.lastRain,{weekday:"short"}):"No rain in 5 days"}</span></div>`;
-  return card("Water quality",meta,body,note)}
+  return card("Water Quality",meta,body,note)}
 function summary(s,h,tide,trend,sst){const out=[],ws=s.wx.ws[TI],wd=s.wx.wd[TI];
   if(ws!=null)out.push(ws<4?`Light ${DIRW[comp(wd)]} wind`:`${Math.round(ws)} kt ${h.w.word.toLowerCase()} wind`);
   if(tide!=null)out.push(`${tide<1.5?"low":tide<4?"mid":"high"} tide ${trend}`.trim());
@@ -781,7 +781,7 @@ function bestWindowsView(s){
   for(const {d,idx} of days){if(top.some(w=>DATA.times[w.startIdx].slice(0,10)===d))continue;
     const w=bestWindows(s,1,[idx[0]])[0];if(!w||w.weak||s.hr[w.peakIdx].cls<2)continue;const p=tparts(DATA.times[w.startIdx]),c=s.hr[w.peakIdx].cls;
     rows.push(`<button class="bwr" data-time="${w.startIdx}"><b>${DOW[p.dow]}</b><span>${winRange(w)}</span><span class="r"><i class="dot" style="background:${rtCol(c)}"></i>${RT[c].n}</span></button>`)}
-  return card("Best windows",top[0].weak?"Flat week":"This week",`<div class="bw">${top.map(w=>winCard(s,w)).join("")}</div>`+
+  return card("Best Windows",top[0].weak?"Flat week":"This week",`<div class="bw">${top.map(w=>winCard(s,w)).join("")}</div>`+
     (rows.length?`<div><p class="bwo">Other options</p><div class="bwd">${rows.join("")}</div></div>`:""))}
 /* Weather card: temperature, sky, rain, 3-hour strip, sunrise/sunset and UV for the selected day. */
 const wxI=(p,c)=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
@@ -810,7 +810,7 @@ function weatherCard(s){const w=s.wx;if(!w||!w.tp||w.tp[TI]==null)return"";
    is its log-share of the total (rows add up exactly and order does not matter). "Without" = score if that one factor were perfect. */
 const WHY=new Set();
 function whyScore(s){if(!s.ok)return"";const i=TI,h=s.hr[i];
-  if(h.face<1)return card("Score calculation",fmt(TI),`<p class="note">Under 1 ft at the face, so it rates as Flat and there is no score to explain.</p>`);
+  if(h.face<1)return card("Score Calculation",fmt(TI),`<p class="note">Under 1 ft at the face, so it rates as Flat and there is no score to explain.</p>`);
   const w=h.w,ws=s.wx.ws[i],wd=s.wx.wd[i],tide=h.tide,dom=h.dom,lo=s.sz[0],hi=s.sz[1];
   const per=dom?clamp((dom.p-6)/8,0,1)*0.8+0.2:0.2,fs=sizeScore(h.face,lo,hi),fw=0.25+0.75*w.q,fp=0.55+0.45*per,ft=tideScore(s.td,tide);
   const raw=10*fs*fw*fp*ft,cap=windCap(ws,w.d),rate=Math.min(cap,raw),fc=Math.min(1,cap/raw),sh=shown(rate),loss=10-rate;
@@ -833,7 +833,7 @@ function whyScore(s){if(!s.ok)return"";const i=TI,h=s.hr[i];
     const bars=`<span class="wn">${GN[x.k]}<b>${val}</b></span><span class="wt"><i style="left:0;width:${keep*10}%;background:${col};opacity:.85"></i>${z?"":`<i style="left:${keep*10}%;width:${(cum-keep)*10}%;background:${col};opacity:.28${big2?`;box-shadow:inset 0 0 0 1.5px ${col}`:""}"></i>`}</span><span class="wv${z?" z":""}">${z?"0":"\u2212"+x.loss.toFixed(1)}</span>`;cum=keep;
     return`<details class="wf" data-why="${x.k}"${on?" open":""}><summary>${bars}</summary>
     <div class="wx"><b>${x.k==="cap"?"Ceiling":GN[x.k]+" factor"} ${x.f>=0.995&&x.k==="cap"?"none":x.f.toFixed(2)}</b> \u00b7 ${d.inp}<br>${d.fm}${gain>=0.05?`<br><b>Without this:</b> ${shown(x.wo).toFixed(1)} instead of ${sh.toFixed(1)} (+${gain.toFixed(1)})`:""}<br><span class="tag">${d.src}</span></div></details>`}).join("");
-  return card("Score calculation",fmt(TI),`<div class="why"><div class="wtop"><span class="wsc">${sh.toFixed(1)}<small> / 10</small></span><span class="wbg">${big.loss>=0.3?`Held back by <b>${big.k==="cap"?"wind cap":NM[big.k].toLowerCase()}</b>`:"Nothing is holding it back"}</span></div>
+  return card("Score Calculation",fmt(TI),`<div class="why"><div class="wtop"><span class="wsc">${sh.toFixed(1)}<small> / 10</small></span><span class="wbg">${big.loss>=0.3?`Held back by <b>${big.k==="cap"?"wind cap":NM[big.k].toLowerCase()}</b>`:"Nothing is holding it back"}</span></div>
   <div class="wfall">${rows}<div class="wf0 ws"><span class="wn">Score</span><span class="wt"><i style="left:0;width:${sh*10}%;background:${col}"></i></span><span class="wv">${sh.toFixed(1)}</span></div>
   <div class="wfax"><span></span><div><span>0</span><span>5</span><span>10</span></div><span></span></div></div></div>`)}
 /* ---------- Wind check: live station observations vs each forecast model ---------- */
@@ -961,11 +961,11 @@ function detail(s){const h=s.hr[TI];
   ${alertBanner(s.r)}
   <div><p class="lab" style="margin-bottom:8px">Forecast</p>${dayCards(s)}</div>
   ${card("Outlook",fmt(TI),cardHead(Math.round(spotKJ(h))+" kJ",RT[h.cls].n)+dayChart(s),"Bar height is wave energy; colour is the rating.")}
-  ${card("Intraday forecast","",`<div class="steprow"><div class="seg2" role="group" aria-label="Table interval"><button data-step="3" aria-pressed="${S.step===3}">3-hour</button><button data-step="1" aria-pressed="${S.step===1}">Hourly</button></div><div class="seg2" role="group" aria-label="Scoring version"><button data-model="current" aria-pressed="${CUR}">Current</button><button data-model="original" aria-pressed="${!CUR}">Original</button></div></div>${hourly(s)}`)}
-  ${(()=>{const c0=h.cs[0];return card("Swell breakdown",fmt(TI),(c0?cardHead(`${c0.h.toFixed(1)} ft`,`${Math.round(c0.p)} s ${comp(c0.d)} ${Math.round(c0.d)}\u00b0 \u00b7 primary`):"")+spectra(s),c0?"Wedges: where each swell comes from. Shading: the swell window. Arrow: wind.":"")})()}
+  ${card("Intraday Forecast","",`<div class="steprow"><div class="seg2" role="group" aria-label="Table interval"><button data-step="3" aria-pressed="${S.step===3}">3-hour</button><button data-step="1" aria-pressed="${S.step===1}">Hourly</button></div><div class="seg2" role="group" aria-label="Scoring version"><button data-model="current" aria-pressed="${CUR}">Current</button><button data-model="original" aria-pressed="${!CUR}">Original</button></div></div>${hourly(s)}`)}
+  ${(()=>{const c0=h.cs[0];return card("Swell Breakdown",fmt(TI),(c0?cardHead(`${c0.h.toFixed(1)} ft`,`${Math.round(c0.p)} s ${comp(c0.d)} ${Math.round(c0.d)}\u00b0 \u00b7 primary`):"")+spectra(s),c0?"Wedges: where each swell comes from. Shading: the swell window. Arrow: wind.":"")})()}
   ${driftSection(s)}
   ${waterSection(s)}
-  ${card("7-day forecast","",fcChart(s),"Bars: surf height, coloured by rating. Line: tide.")}
+  ${card("7-Day Forecast","",fcChart(s),"Bars: surf height, coloured by rating. Line: tide.")}
   ${bestWindowsView(s)}
   ${whyScore(s)}
   <p class="note">${esc(s.note)} Faces ${comp(s.f)}. Accepts swell from ${s.w.map(([a,b])=>`${comp(a)} to ${comp(b)}`).join(" and ")}; ideal faces ${s.sz[0]}–${s.sz[1]} ft.</p>
