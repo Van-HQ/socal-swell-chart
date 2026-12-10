@@ -124,7 +124,7 @@ const SPOT_ROWS=[
 const LOCAL_ROWS=[
 ["North of Pier","oc",33.7385,-118.1085,200,"seal",.85,"Beach break","mid","seal","Right on the north side of Seal Beach Pier. Early score: the standard formula for this spot, not yet tuned to logged sessions."],
 ["South of Pier","oc",33.7372,-118.1050,200,"seal",.85,"Beach break","low-mid","seal","Right on the south side of Seal Beach Pier. Can slab on long-period swell. Early score: the standard formula for this spot, not yet tuned to logged sessions."],
-["Cloudbreak","oc",33.7335,-118.0995,205,"seal",.85,"Sandbar","low","seal","Outer sandbar along the north side of the south jetty, before the navy base. Seen breaking on 20 s swell at a minus tide. Early score: the standard formula for this spot, not yet tuned to logged sessions."]
+["Cloudbreak","oc",33.7330,-118.1022,205,"seal",.85,"Sandbar","low","seal","Outer sandbar along the north side of the south jetty, before the navy base. Seen breaking on 20 s swell at a minus tide. Early score: the standard formula for this spot, not yet tuned to logged sessions."]
 ];
 const LOCAL_ON=(()=>{try{return localStorage.getItem("swellchart.local")==="1"}catch(e){return false}})();
 const toSpot=([n,r,la,lo,f,w,g,t,td,sz,note])=>({n,r,la,lo,f,w:typeof w==="string"?WIN[w]:w,g,t,td,sz:SIZE[sz],note:note||""});

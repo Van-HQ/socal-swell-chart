@@ -16,7 +16,7 @@ const CT={};function cOf(d,T){const tb=CT[T]||(CT[T]=new Float32Array(2002).map(
 function cRaw(d,T){const w=2*Math.PI/T;let k=w*w/G;for(let i=0;i<30;i++){const t=Math.tanh(k*d);const f=w*w-G*k*t,df=-G*t-G*k*d*(1-t*t);k-=f/df;if(k<=0)k=1e-4}return w/k}
 // structures (breakwaters etc.) as local segments
 const SEG=[];{const S=JSON.parse(fs.readFileSync('struct.json'));for(const e of S.elements){const t=e.tags||{},g=e.geometry||[];const k=t.man_made||t['seamark:type'];if(g.length<2||!['breakwater','groyne','training_wall','jetty'].includes(k))continue;let L=0;for(let i=1;i<g.length;i++)L+=Math.hypot((g[i].lat-g[i-1].lat)*110.57,(g[i].lon-g[i-1].lon)*93);if(L<0.4)continue;for(let i=1;i<g.length;i++)SEG.push([g[i-1].lon,g[i-1].lat,g[i].lon,g[i].lat])}}
-const eng=fs.readFileSync('/home/claude/socal-swell-chart/src/spots.js','utf8').split('const TIDES')[0].replace(/^const /gm,'var ');eval(eng);
+const eng=fs.readFileSync(require('path').join(__dirname,'../../src/spots.js'),'utf8').split('const TIDES')[0].replace(/^const /gm,'var ');eval(eng);
 let LOCF=new Float64Array(0);
 const crosses=(ax,ay,bx,by)=>{const mnx=Math.min(ax,bx)-1e-3,mxx=Math.max(ax,bx)+1e-3,mny=Math.min(ay,by)-1e-3,mxy=Math.max(ay,by)+1e-3,F=LOCF;
   for(let i=0;i<F.length;i+=4){const x1=F[i],y1=F[i+1],x2=F[i+2],y2=F[i+3];if((x1>mxx&&x2>mxx)||(x1<mnx&&x2<mnx)||(y1>mxy&&y2>mxy)||(y1<mny&&y2<mny))continue;
