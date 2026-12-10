@@ -118,7 +118,18 @@ const SPOT_ROWS=[
 ["Imperial Beach Pier","sd",32.5800,-117.1340,250,"sd",1,"Beach break","mid","std","Exposed to south swell. Check water-quality advisories."],
 ["Tijuana Sloughs","sd",32.5560,-117.1300,255,[[200,300]],1.2,"Rivermouth reef","mid","hv","Big-wave reefs far offshore on large winter swell. Often polluted."]
 ];
-const SPOTS=SPOT_ROWS.map(([n,r,la,lo,f,w,g,t,td,sz,note])=>({n,r,la,lo,f,w:typeof w==="string"?WIN[w]:w,g,t,td,sz:SIZE[sz],note:note||""}));
+// Local Surf Enhance (Seal Beach): extra peaks, added only when the Settings switch is on. Same row format.
+// Early scores: the standard formula with each peak's own spot, facing and tide range, not yet fitted to logged sessions.
+// They share Seal Beach Pier's forecast cell, so they add no downloads.
+const LOCAL_ROWS=[
+["North of Pier","oc",33.7385,-118.1085,200,"seal",.85,"Beach break","mid","seal","Right on the north side of Seal Beach Pier. Early score: the standard formula for this spot, not yet tuned to logged sessions."],
+["South of Pier","oc",33.7372,-118.1050,200,"seal",.85,"Beach break","low-mid","seal","Right on the south side of Seal Beach Pier. Can slab on long-period swell. Early score: the standard formula for this spot, not yet tuned to logged sessions."],
+["Cloudbreak","oc",33.7335,-118.0995,205,"seal",.85,"Sandbar","low","seal","Outer sandbar along the north side of the south jetty, before the navy base. Seen breaking on 20 s swell at a minus tide. Early score: the standard formula for this spot, not yet tuned to logged sessions."]
+];
+const LOCAL_ON=(()=>{try{return localStorage.getItem("swellchart.local")==="1"}catch(e){return false}})();
+const toSpot=([n,r,la,lo,f,w,g,t,td,sz,note])=>({n,r,la,lo,f,w:typeof w==="string"?WIN[w]:w,g,t,td,sz:SIZE[sz],note:note||""});
+const LOCAL_SPOTS=LOCAL_ROWS.map(r=>Object.assign(toSpot(r),{local:true}));
+const SPOTS=(()=>{const a=SPOT_ROWS.map(toSpot);if(LOCAL_ON){const i=a.findIndex(s=>s.n==="Seal Beach Pier");a.splice(i+1,0,...LOCAL_SPOTS)}return a})();
 const BUOYS=[
 {id:"071",n:"Harvest",la:34.452,lo:-120.780},{id:"203",n:"Santa Cruz Basin",la:33.769,lo:-119.563},
 {id:"067",n:"San Nicolas Island",la:33.226,lo:-119.892},{id:"028",n:"Santa Monica Bay",la:33.860,lo:-118.641},

@@ -20,9 +20,10 @@ function setOpen(){let el=document.getElementById("set");if(!el){el=document.cre
    <div class="setr"><span>Play speed<small>How fast the time bar plays</small></span>${seg("speed",SPEEDS.map(([n],i)=>[n,i]),SET.speed)}</div>
    <div class="setr"><span>Skip night hours<small>Playing jumps from sunset to sunrise</small></span><button class="sw" data-sw="skip" aria-pressed="${SET.skip}" aria-label="Skip night hours"><i></i></button></div>
    <div class="setr"><span>Night shading on the time bar<small>Darker at night, lighter in daylight</small></span><button class="sw" data-sw="shade" aria-pressed="${SET.shade}" aria-label="Night shading on the time bar"><i></i></button></div>
-   <div class="setr"><span>Scoring version<small>Original is the default; Current is the lighter tune</small></span>${seg("model",[["Original","original"],["Current","current"]],CUR?"current":"original")}</div></div>`;
+   <div class="setr"><span>Scoring version<small>Original is the default; Current is the lighter tune</small></span>${seg("model",[["Original","original"],["Current","current"]],CUR?"current":"original")}</div>
+   <div class="setr"><span>Local Surf Enhance<small>Seal Beach: adds North of Pier, South of Pier and Cloudbreak, with early scores</small></span><button class="sw" data-sw="local" aria-pressed="${LOCAL_ON}" aria-label="Local Surf Enhance"><i></i></button></div></div>`;
   el.querySelector("#setx").onclick=setClose;
-  el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{const k=b.dataset.sw;SET[k]=!SET[k];b.setAttribute("aria-pressed",SET[k]);setSave();if(k==="shade")shadeBar()});
+  el.querySelectorAll("[data-sw]").forEach(b=>b.onclick=()=>{const k=b.dataset.sw;if(k==="local"){try{localStorage.setItem("swellchart.local",LOCAL_ON?"0":"1")}catch(e){}location.reload();return}SET[k]=!SET[k];b.setAttribute("aria-pressed",SET[k]);setSave();if(k==="shade")shadeBar()});
   el.querySelectorAll("[data-sk]").forEach(b=>b.onclick=()=>{const k=b.dataset.sk,v=b.dataset.sv;
     if(k==="model"){try{localStorage.setItem("swellchart.model2",v)}catch(e){}location.reload();return}
     SET.speed=+v;setSave();b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));if(playT){clearInterval(playT);playT=setInterval(playStep,playMs())}})}
