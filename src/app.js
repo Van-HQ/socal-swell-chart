@@ -941,6 +941,58 @@ function popRender(center){const s=S.sel!=null&&DATA?DATA.spots[S.sel]:null;if(!
 const INFO='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
 const card=(t,meta,body,note)=>`<section class="scard"><div class="sch"><h3>${t}</h3>${meta?`<span class="smeta">${meta}</span>`:""}</div>${body}${note?`<p class="snote">${INFO}<span>${note}</span></p>`:""}</section>`;
 const cardHead=(big,small)=>`<div class="chl"><b>${big}</b>${small?`<small>${small}</small>`:""}</div>`;
+// Local Surf Enhance: "What the Physics Says" on a LOCAL sandbar peak (Cloudbreak). Display only; no score uses it.
+// Same maths as swell-ios PeakPhysics.swift: linear shoaling from the Long Beach Channel buoy (about 21 m deep),
+// breaking at 0.78 x depth. Stacked: side view, tide chart, fact rows.
+const PHY=(()=>{const g=9.81,FT=0.3048,HB=21,GAM=0.78;
+  const kOf=(h,T)=>{const w=2*Math.PI/T,k0=w*w/g;let k=k0/(Math.sqrt(Math.tanh(k0*h))+1e-12);for(let i=0;i<6;i++){const t=Math.tanh(k*h);k-=(w*w-g*k*t)/(-g*t-g*k*h*(1-t*t))}return k};
+  const cg=(h,T)=>{const k=kOf(h,T),c=2*Math.PI/T/k;return .5*(1+2*k*h/Math.sinh(2*k*h))*c};
+  const brk=(hf,T)=>{const hm=hf*FT;let lo=.2,hi=HB;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(hm*Math.sqrt(cg(HB,T)/cg(m,T))>GAM*m)lo=m;else hi=m}return(lo+hi)/2};
+  const need=(crest,tide,T)=>{const d=crest+tide*FT;if(d<=.2)return 0;let lo=0,hi=30;for(let i=0;i<40;i++){const m=(lo+hi)/2;if(brk(m,T)>=d)hi=m;else lo=m}return(lo+hi)/2};
+  const peaks={Cloudbreak:{crest:brk(2.0,19),crestNote:"Shallower than the 2015 survey (13–16 ft)",best:"240–270°, long period",shape:"Hollow on the bar",shapeNote:"Long-period swell jumps up on a shallow outer bar",
+    r16:{170:80,180:71,190:62,200:62,210:59,220:54,230:60,240:76,250:87,260:82,270:69,280:51,290:31},
+    r20:{170:81,180:69,190:57,200:55,210:56,220:56,230:62,240:76,250:87,260:88,270:80,280:70,290:57}}};
+  const reach=(p,d,T)=>{const k=Math.round(d/10)*10,a=p.r16[k],b=p.r20[k];if(a==null||b==null)return null;const f=Math.min(Math.max((T-16)/4,0),1);return Math.round(a+(b-a)*f)};
+  return{brk,need,peaks,reach,FT}})();
+function physicsCard(s){const p=LOCAL_ON&&s.local?PHY.peaks[s.n]:null;if(!p)return"";
+  const h=s.hr[TI],tide=h.tide;let H,T,D,src;
+  // Forecast primary swell for every hour: the bar was fitted on the buoy's swell part (not total height, which adds wind chop).
+  const c=h.cs&&h.cs[0];if(c&&c.p>0){H=c.h;T=c.p;D=c.d;src="forecast swell"}
+  const foot="Estimate from 1 session and NOAA 2015 depths. Not used in the score yet.";
+  if(tide==null||H==null)return card("What the Physics Says","",`<p class="snote">No tide or swell for this hour.</p>`,foot);
+  const nd=PHY.need(p.crest,tide,T),on=H>=nd,when=TI===NOWI?"now":"at "+fmt(TI),good=rtCol(5),f1=v=>{const t=(Math.round(v*10)/10).toFixed(1);return t[0]==="-"?"−"+t.slice(1):t};
+  const crestFt=p.crest/PHY.FT,over=Math.max(crestFt+tide,0);
+  // Side view (feet vs zero tide)
+  const W=320,Hh=170,yv=v=>((8-v)/22*Hh).toFixed(1),cr=-crestFt,cx=W*.5;
+  const side=`<svg class="phys" viewBox="0 0 ${W} ${Hh}" role="img" aria-label="Side view: ${f1(over)} feet of water over the sandbar at a ${f1(tide)} foot tide. ${on?"Breaking":"Too deep to break"}.">
+   <rect width="${W}" height="${Hh}" rx="10" fill="var(--bg)"/><rect x="0" y="${yv(tide)}" width="${W}" height="${Hh-yv(tide)}" fill="var(--accent)" opacity=".10"/>
+   <line x1="0" x2="${W}" y1="${yv(3)}" y2="${yv(3)}" stroke="var(--muted)" stroke-opacity=".6" stroke-dasharray="4 4"/><text x="8" y="${yv(3)-5}" class="pt">Mid tide 3 ft</text>
+   <line x1="0" x2="${W}" y1="${yv(tide)}" y2="${yv(tide)}" stroke="var(--accent)" stroke-width="1.5"/><text x="8" y="${+yv(tide)+13}" class="pt" fill="var(--accent)" style="fill:var(--accent)">Tide ${f1(tide)} ft</text>
+   <path d="M0,${yv(-12)} C${W*.25},${yv(-12)} ${cx-W*.12},${yv(cr)} ${cx},${yv(cr)} C${cx+W*.08},${yv(cr)} ${W*.64},${yv(cr-3.5)} ${W*.72},${yv(cr-3.5)} C${W*.85},${yv(cr-3.5)} ${W*.92},${yv(4)} ${W},${yv(6)} L${W},${Hh} L0,${Hh} Z" class="psand"/>
+   <line x1="${cx}" x2="${cx}" y1="${+yv(tide)+2}" y2="${yv(cr)-2}" stroke="var(--ink)" stroke-opacity=".7" stroke-dasharray="2 3"/>
+   <text x="${cx-6}" y="${((+yv(tide)+ +yv(cr))/2+3).toFixed(1)}" text-anchor="end" class="pt" style="fill:var(--ink);opacity:.8">${f1(over)} ft over the bar</text>
+   <text x="${cx}" y="${+yv(cr)+16}" text-anchor="middle" class="pt" style="fill:var(--ink);opacity:.8">Sandbar</text>
+   ${on?(()=>{const b=+yv(tide),l=Math.max(18,Math.min(40,H*8));return`<path d="M${cx-14},${b} C${cx-12},${b-l*.7} ${cx},${b-l} ${cx+14},${b-l} C${cx+22},${b-l*.9} ${cx+20},${b-l*.5} ${cx+12},${b-l*.35}" fill="none" stroke="var(--ink)" stroke-width="2"/>`})():""}
+   <text x="8" y="${Hh-6}" class="pt">← Ocean</text><text x="${W-8}" y="${Hh-6}" text-anchor="end" class="pt">Beach →</text></svg>`;
+  // Tide chart
+  const L=30,R=W-6,Tp=8,B=158,x=t=>L+(t+1)/7*(R-L),y=v=>B-Math.min(Math.max(v,0),6)/6*(B-Tp);
+  const cv=[-1,0,1,2,3,4,5,6].map(t=>[t,PHY.need(p.crest,t,T)]),pts=cv.map(([t,v])=>`${x(t).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const dx=x(Math.min(Math.max(tide,-1),6)),dy=y(H),rs=dx<R-60,lab=TI===NOWI?"Now":fmt(TI);
+  const chart=`<p class="snote" style="margin:0">Swell needed to break the bar (ft) at ${Math.round(T)} s</p><svg class="phys" viewBox="0 0 ${W} 190" role="img" aria-label="Tide chart: at a ${f1(tide)} foot tide the bar needs ${f1(nd)} feet of swell; there is ${f1(H)}.">
+   ${[0,2,4,6].map(v=>`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" class="pt">${v}</text>`).join("")}
+   <polygon points="${x(-1)},${y(6)} ${pts} ${x(6)},${y(6)}" fill="${good}" fill-opacity=".16"/><polyline points="${pts}" fill="none" stroke="${good}" stroke-width="2.5"/>
+   <text x="${x(-.4)}" y="${y(5.3)}" class="pt" style="fill:${good};font-weight:600;font-size:11px">Breaks</text><text x="${x(3.6)}" y="${y(1.4)}" class="pt" style="font-size:11px">Too deep</text>
+   ${[-1,0,1,2,3,4,5,6].map(t=>`<text x="${x(t)}" y="${B+13}" text-anchor="middle" class="pt">${t}</text>`).join("")}<text x="${(L+R)/2}" y="${B+28}" text-anchor="middle" class="pt">Tide (ft)</text>
+   <circle cx="${dx}" cy="${dy}" r="6" fill="var(--bg)"/><circle cx="${dx}" cy="${dy}" r="4.5" fill="var(--ink)"/><text x="${rs?dx+10:dx-10}" y="${dy+4}" text-anchor="${rs?"start":"end"}" class="pt" style="fill:var(--ink);font-weight:600;font-size:11px">${lab}</text></svg>`;
+  const lo=PHY.need(p.crest,1,T),mid=PHY.need(p.crest,3,T),rc=D==null?null:PHY.reach(p,D,T);
+  const row=(k,v,sub)=>`<div class="prow"><span>${k}</span><div>${v}${sub?`<small>${sub}</small>`:""}</div></div>`;
+  const pill=`<span class="ppill" style="color:${on?good:"var(--muted)"};background:color-mix(in srgb,${on?good:"var(--muted)"} 15%,transparent)">${on?"Breaking":"Too deep"} ${when}</span>`;
+  const rows=row("Breaks when",`Tide below about 1 ft on ${f1(lo)} ft of swell`,`At mid tide (3 ft) it needs about ${f1(mid)} ft`)
+   +row("Sandbar",`About ${Math.round(crestFt)} ft under zero tide`,p.crestNote)
+   +row("Best swell",p.best,rc==null?"":`Gets about ${rc}% of this swell (from ${Math.round(D)}°)`)
+   +row("Wave shape",p.shape,p.shapeNote)
+   +row("Right now",`<b style="color:${on?good:"var(--muted)"}">${on?"Breaking":"Too deep"}</b> · ${f1(H)} ft at ${Math.round(T)} s, ${f1(tide)} ft tide (needs ${f1(nd)} ft)`,`From the ${src}`);
+  return card("What the Physics Says","",`<div>${pill}</div>${side}${chart}<div class="prows">${rows}</div>`,foot)}
 function detail(s){const h=s.hr[TI];
   if(!s.ok)return`<div class="det"><button class="back" data-back="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All spots</button><h2>${esc(s.n)}</h2><p class="note">No wave data close enough to rate this spot.</p></div>`;
   const tide=h.tide,nx=s.tide&&s.tide[Math.min(TI+1,s.tide.length-1)],trend=tide==null||nx==null?"":nx>tide+0.05?"rising":nx<tide-0.05?"falling":"slack";
@@ -958,6 +1010,7 @@ function detail(s){const h=s.hr[TI];
    <div class="tile"><span class="tk">${ICON.temp}Water</span><b>${sst==null?"n/a":`${Math.round(sst*9/5+32)}°F`}</b><small>${sst==null?"":(()=>{const w=s.wx,ok=w&&w.tp&&w.tp[TI]!=null,fl=ok?feelsF(w.tp[TI],w.rh&&w.rh[TI],w.ws&&w.ws[TI]):null,r=suitFor(sst*9/5+32,fl);return r.t+(r.n&&fl!=null?`<br><span style="font-size:clamp(10.5px,3.15vw,12.5px);opacity:.8">Air feels ${Math.round(fl)}°F, ${r.n>0?"go thicker":"go thinner"}</span>`:"")})()}</small></div>
    <button class="tile" data-pop="wx"${s.wx&&s.wx.tp&&s.wx.tp[TI]!=null?"":" disabled"}><span class="tk">${ICON.sun}Weather<i class="chev">›</i></span><b>${s.wx&&s.wx.tp&&s.wx.tp[TI]!=null?Math.round(s.wx.tp[TI])+"°F":"n/a"}</b><small>${s.wx&&s.wx.tp&&s.wx.tp[TI]!=null?skyOf(s.wx,TI).t:""}</small></button>
   </div>
+  ${physicsCard(s)}
   ${alertBanner(s.r)}
   <div><p class="lab" style="margin-bottom:8px">Forecast</p>${dayCards(s)}</div>
   ${card("Outlook",fmt(TI),cardHead(Math.round(spotKJ(h))+" kJ",RT[h.cls].n)+dayChart(s),"Bar height is wave energy; colour is the rating.")}
