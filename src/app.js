@@ -59,10 +59,14 @@ const shown=r=>{if(!(r>0))return 0;for(let i=1;i<SC_RAW.length;i++)if(r<=SC_RAW[
 const CLS_AT=[2,4,5.5,7,8.8];
 const clsOf=(face,rate)=>{if(face<1)return 0;const v=shown(rate);let c=1;for(const t of CLS_AT)if(v>=t)c++;return c};
 function rateCore(s,cs,ws,wd,tide){let e=0,dom=null;for(const c of cs){e+=c.face*c.face;if(!dom||c.face>dom.face)dom=c}
-  const face=Math.sqrt(e),w=windScore(s,ws,wd);
+  let face=Math.sqrt(e);const w=windScore(s,ws,wd);
   const per=dom?clamp((dom.p-6)/8,0,1)*0.8+0.2:0.2;
-  const rate=Math.min(windCap(ws,w.d),10*sizeScore(face,s.sz[0],s.sz[1])*(0.25+0.75*w.q)*(0.55+0.45*per)*tideScore(s.td,tide));
-  return{face,rate,cls:clsOf(face,rate),dom,w,tide,cs}}
+  // Local Surf Enhance sandbar peaks (Cloudbreak): the bar check replaces the tide band. Too deep over the bar means flat.
+  const bar=barGate(s,cs,dom,tide),tf=bar?bar.f:tideScore(s.td,tide);if(bar&&bar.f===0)face=0;
+  const rate=Math.min(windCap(ws,w.d),10*sizeScore(face,s.sz[0],s.sz[1])*(0.25+0.75*w.q)*(0.55+0.45*per)*tf);
+  return{face,rate,cls:clsOf(face,rate),dom,w,tide,cs,bar}}
+function barGate(s,cs,dom,tide){const p=s.local&&typeof PHY!=="undefined"&&PHY.peaks[s.n];if(!p||tide==null)return null;
+  const c=cs.find(x=>x.k==="Primary swell")||dom;if(!c)return null;return PHY.gate(p,c.h,c.p,tide)}
 function rateHour(s,i){return rateCore(s,comps(s,i),s.wx.ws[i],s.wx.wd[i],s.tide?s.tide[i]:null)}
 function faceText(f){if(f<1)return"Flat";const lo=Math.max(1,Math.round(f*0.85)),hi=Math.max(lo+1,Math.round(f*1.15));return`${lo}–${hi} ft`}
 
@@ -810,9 +814,10 @@ function weatherCard(s){const w=s.wx;if(!w||!w.tp||w.tp[TI]==null)return"";
    is its log-share of the total (rows add up exactly and order does not matter). "Without" = score if that one factor were perfect. */
 const WHY=new Set();
 function whyScore(s){if(!s.ok)return"";const i=TI,h=s.hr[i];
+  if(h.bar&&h.bar.f===0)return card("Score Calculation",fmt(TI),`<p class="note">Too deep over the sandbar: ${h.bar.have.toFixed(1)} ft of swell at ${Math.round(h.bar.T)} s on a ${h.bar.tide.toFixed(1)} ft tide, and the bar needs about ${h.bar.need.toFixed(1)} ft. It won't break whatever the wind, so it rates as Flat.</p>`);
   if(h.face<1)return card("Score Calculation",fmt(TI),`<p class="note">Under 1 ft at the face, so it rates as Flat and there is no score to explain.</p>`);
   const w=h.w,ws=s.wx.ws[i],wd=s.wx.wd[i],tide=h.tide,dom=h.dom,lo=s.sz[0],hi=s.sz[1];
-  const per=dom?clamp((dom.p-6)/8,0,1)*0.8+0.2:0.2,fs=sizeScore(h.face,lo,hi),fw=0.25+0.75*w.q,fp=0.55+0.45*per,ft=tideScore(s.td,tide);
+  const per=dom?clamp((dom.p-6)/8,0,1)*0.8+0.2:0.2,fs=sizeScore(h.face,lo,hi),fw=0.25+0.75*w.q,fp=0.55+0.45*per,ft=h.bar?h.bar.f:tideScore(s.td,tide);
   const raw=10*fs*fw*fp*ft,cap=windCap(ws,w.d),rate=Math.min(cap,raw),fc=Math.min(1,cap/raw),sh=shown(rate),loss=10-rate;
   const F=[{k:"size",f:fs},{k:"period",f:fp},{k:"wind",f:fw},{k:"tide",f:ft},{k:"cap",f:fc}],L=F.map(x=>-Math.log(Math.max(x.f,0.001))),sum=L.reduce((a,b)=>a+b,0);
   F.forEach((x,j)=>{x.loss=sum>0?loss*L[j]/sum:0;x.wo=x.k==="cap"?raw:Math.min(cap,raw/Math.max(x.f,0.001))});
@@ -824,7 +829,7 @@ function whyScore(s){if(!s.ok)return"";const i=TI,h=s.hr[i];
      fm:h.face<lo?`Below the ideal range, so 0.2 + ${SZ.a} × (${h.face.toFixed(1)} − 1) ÷ (${lo} − 1)`:h.face<=hi?`Inside the ideal range, so ${SZ.b} + ${+(1-SZ.b).toFixed(2)} × (${h.face.toFixed(1)} − ${lo}) ÷ (${hi} − ${lo})`:`Above the ideal range, so 1 − ${SZ.d} × (${h.face.toFixed(1)} − ${hi}) ÷ ${hi}, never below ${SZ.m}`},
    period:{inp:dom?`${Math.round(dom.p)} s peak period`:"no swell",src:"forecast model",fm:`0.55 + 0.45 × period score ${per.toFixed(2)}. Period score is (period − 6) ÷ 8 kept between 0 and 1, times 0.8, plus 0.2.`},
    wind:{inp:ws==null?"no wind data":`${Math.round(ws)} kt ${w.word.toLowerCase()}`,src:"4 wind models: highest on daytime onshore, else median",fm:ws==null?"No wind data, so wind is not applied.":`0.25 + 0.75 × wind quality ${w.q.toFixed(2)}. Quality drops from 1 as wind passes 4 kt, faster when it is onshore.`},
-   tide:{inp:tide==null?"no tide data":`${tide.toFixed(1)} ft · likes ${s.td}`,src:"NOAA tide predictions",fm:tide==null||!tr?"No tide data, so tide is not applied.":off===0?`Inside this spot's best band (${tr[0]} to ${tr[1]} ft), so no penalty.`:`${off.toFixed(1)} ft outside the best band (${tr[0]} to ${tr[1]} ft), so 1 − 0.1 × ${off.toFixed(1)}, never below 0.7.`},
+   tide:h.bar?{inp:`${tide.toFixed(1)} ft tide · ${h.bar.have.toFixed(1)} ft at ${Math.round(h.bar.T)} s`,src:"NOAA tide predictions, forecast swell, sandbar estimate",fm:h.bar.f>=1?`The bar needs about ${h.bar.need.toFixed(1)} ft of swell at this tide and has it, so no penalty.`:`The bar needs about ${h.bar.need.toFixed(1)} ft at this tide; ${h.bar.have.toFixed(1)} ft is ${Math.round(h.bar.r*100)}% of that. Full score from ${Math.round(PHY.GATE[1]*100)}%, flat at ${Math.round(PHY.GATE[0]*100)}%, so ${h.bar.f.toFixed(2)}.`}:{inp:tide==null?"no tide data":`${tide.toFixed(1)} ft · likes ${s.td}`,src:"NOAA tide predictions",fm:tide==null||!tr?"No tide data, so tide is not applied.":off===0?`Inside this spot's best band (${tr[0]} to ${tr[1]} ft), so no penalty.`:`${off.toFixed(1)} ft outside the best band (${tr[0]} to ${tr[1]} ft), so 1 − 0.1 × ${off.toFixed(1)}, never below 0.7.`},
    cap:{inp:cap>=10?"No cap, not blown out":`Capped at ${shown(cap).toFixed(1)}`,src:"4 wind models: highest on daytime onshore, else median",fm:ws==null?"No wind data.":`Effective onshore wind is ${e.toFixed(1)} kt (speed × how onshore). ${CUR?`Up to 3 kt there is no cap. The ceiling then slopes down in a straight line to ${shown(4.9).toFixed(1)} at 6 kt. ${[[8,3.8],[10,2.9],[12,2.3],[15,1.8]].map(([k,c])=>`At ${k} kt it cannot pass ${shown(c).toFixed(1)}`).join(". ")}. Above that it keeps falling toward 1.`:`Up to 4 kt there is no cap; at 6 kt the score cannot pass 4.5; at 8 kt, 3.4; at 10 kt, 2.3; at 12 kt, 1.8; above that it keeps falling toward 1.`}`}};
   // Waterfall, fixed order: each factor's bar shows the points it took off the 10 (the loss share). One color, the rating color.
   const tNx=s.tide&&s.tide[Math.min(TI+1,s.tide.length-1)],tArr=tide==null||tNx==null?"":tNx>tide+0.05?"\u2191 ":tNx<tide-0.05?"\u2193 ":"";const col=rtCol(h.cls),GN={size:"Size",period:"Period",wind:"Wind",tide:"Tide",cap:"Wind cap"},mxl=Math.max(...F.map(x=>x.loss));let cum=10;
@@ -953,7 +958,11 @@ const PHY=(()=>{const g=9.81,FT=0.3048,HB=21,GAM=0.78;
     r16:{170:80,180:71,190:62,200:62,210:59,220:54,230:60,240:76,250:87,260:82,270:69,280:51,290:31},
     r20:{170:81,180:69,190:57,200:55,210:56,220:56,230:62,240:76,250:87,260:88,270:80,280:70,290:57}}};
   const reach=(p,d,T)=>{const k=Math.round(d/10)*10,a=p.r16[k],b=p.r20[k];if(a==null||b==null)return null;const f=Math.min(Math.max((T-16)/4,0),1);return Math.round(a+(b-a)*f)};
-  return{brk,need,peaks,reach,FT}})();
+  // Score gate, two fitted values: the crest depth (from 2026-12-09) and the grace band. Breaks fully at 95% of the swell
+  // the bar needs (forecast heights run a little under the buoy), flat at 80% or less, a straight line between.
+  const GATE=[0.8,0.95];
+  const gate=(p,h,T,tide)=>{const n=need(p.crest,tide,T),r=n>0?h/n:9;return{need:n,have:h,T,tide,r,f:r>=GATE[1]?1:r<=GATE[0]?0:(r-GATE[0])/(GATE[1]-GATE[0])}};
+  return{brk,need,peaks,reach,gate,GATE,FT}})();
 function physicsCard(s){const p=LOCAL_ON&&s.local?PHY.peaks[s.n]:null;if(!p)return"";
   const h=s.hr[TI],tide=h.tide;let H,T,D,src;
   // Forecast primary swell for every hour: the bar was fitted on the buoy's swell part (not total height, which adds wind chop).
