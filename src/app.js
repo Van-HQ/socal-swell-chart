@@ -998,12 +998,14 @@ function popRender(center){const s=S.sel!=null&&DATA?DATA.spots[S.sel]:null;if(!
       html=`<div class="prd"><span>${fmt(TI)}</span>${t==null?"<b>n/a</b>":`<b>${t.toFixed(1)} ft</b><span>${tr}</span>`}${nxe?`<span>next ${nxe.hi?"high":"low"} ${clk(nxe.t.replace(" ","T"))} · ${nxe.v.toFixed(1)} ft</span>`:""}</div>
       <div class="pscroll">${tideChartSvg(s)}</div><p class="pnote">${esc(s.tideSt)} predictions. The shaded band is the tide this spot likes${TIDE_RANGE[s.td]?` (${TIDE_RANGE[s.td][0]} to ${TIDE_RANGE[s.td][1]} ft)`:""}. Swipe sideways for the week, tap an hour to jump to it.</p>`}}
   else if(POP.k==="wx"){tt=`Weather · ${dl}`;html=weatherCard(s)}
+  else if(POP.k.startsWith("info:")){const r=infoSheet(s,POP.k.slice(5));tt=r.t;html=`<div class="isheet">${r.h}</div>`}
   $("popt").textContent=tt;$("popseg").innerHTML=seg;b.innerHTML=html;b.classList.remove("flip");if(center){void b.offsetWidth;b.classList.add("flip")}
   const ps=b.querySelector(".pscroll");if(ps)ps.scrollLeft=center?Math.max(0,(TI+.5)*PW-ps.clientWidth/2):sx;
   b.scrollTop=center?0:sc}
 /* Spot page cards (matches iOS): a title with a time pill, an optional big number, the content, and a one-line note. */
 const INFO='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.6v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-const card=(t,meta,body,note)=>`<section class="scard"><div class="sch"><h3>${t}</h3>${meta?`<span class="smeta">${meta}</span>`:""}</div>${body}${note?`<p class="snote">${INFO}<span>${note}</span></p>`:""}</section>`;
+// info: a Local Spots card puts its explanation behind an ⓘ button beside the title (opens a sheet) instead of a note under it.
+const card=(t,meta,body,note,info)=>`<section class="scard"><div class="sch"><span class="scht"><h3>${t}</h3>${info?`<button class="ibtn" data-pop="info:${info}" aria-label="More about ${t}">i</button>`:""}</span>${meta?`<span class="smeta">${meta}</span>`:""}</div>${body}${note&&!info?`<p class="snote">${INFO}<span>${note}</span></p>`:""}</section>`;
 const cardHead=(big,small)=>`<div class="chl"><b>${big}</b>${small?`<small>${small}</small>`:""}</div>`;
 // Local Surf Enhance: "What the Physics Says" on a LOCAL sandbar peak (Cloudbreak). Display only; no score uses it.
 // Same maths as swell-ios PeakPhysics.swift: linear shoaling from the Long Beach Channel buoy (about 21 m deep),
@@ -1057,20 +1059,32 @@ function physicsCard(s){const p=LOCAL_ON&&s.local?PHY.peaks[s.n]:null;if(!p)retu
   const lo=PHY.need(p.crest,1,T),mid=PHY.need(p.crest,3,T),rc=D==null||c.src?null:PHY.reach(p,D,T);
   const row=(k,v,sub)=>`<div class="prow"><span>${k}</span><div>${v}${sub?`<small>${sub}</small>`:""}</div></div>`;
   const pill=`<span class="ppill" style="color:${on?good:"var(--muted)"};background:color-mix(in srgb,${on?good:"var(--muted)"} 15%,transparent)">${on?"Breaking":"Too deep"} ${when}</span>`;
-  const rows=row("Breaks when",`Tide below about 1 ft on ${f1(lo)} ft of swell`,`At mid tide (3 ft) it needs about ${f1(mid)} ft`)
-   +row("Sandbar",`About ${Math.round(crestFt)} ft under zero tide`,p.crestNote)
-   +row("Best swell",p.best,c.src?`Nearshore swell is already bent and sheltered: from ${Math.round(D)}° at 10 m deep`:rc==null?"":`Gets about ${rc}% of this swell (from ${Math.round(D)}°)`)
-   +row("Wave shape",p.shape,p.shapeNote)
-   +row("Right now",`<b style="color:${on?good:"var(--muted)"}">${on?"Breaking":"Too deep"}</b> · ${f1(H)} ft at ${Math.round(T)} s, ${f1(tide)} ft tide (needs ${f1(nd)} ft)`,`From the ${src}`);
-  return card("What the Physics Says","",`<div>${pill}</div>${side}${chart}<div class="prows">${rows}</div>`,foot)}
-function detail(s){const h=s.hr[TI];
+  // Numbers only; the reasons sit behind the ⓘ button (infoSheet).
+  const rows=row("Breaks when",`Under 1 ft tide on ${f1(lo)} ft`)
+   +row("Sandbar",`${Math.round(crestFt)} ft under zero tide`)
+   +row("Right now",`<b style="color:${on?good:"var(--muted)"}">${on?"Breaking":"Too deep"}</b> · ${on?`has ${f1(H)} of ${f1(nd)} ft`:`needs ${f1(nd)} ft`}`);
+  PHYS_INFO={lo,mid,crestFt,p,rc,D,H,T,tide,nd,on,src,foot,c};
+  return card("What the Physics Says","",`<div>${pill}</div>${side}${chart}<div class="prows">${rows}</div>`,null,"physics")}
+let PHYS_INFO=null;
+// Sheets behind the ⓘ buttons on a Local Spots page.
+function infoSheet(s,k){const P=k==="physics"?PHYS_INFO:null,f1=v=>(Math.round(v*10)/10).toFixed(1).replace(/^-/,"−"),item=(t,x)=>`<p class="isec"><b>${t}.</b> ${x}</p>`;
+  if(k==="spot")return{t:s.n,h:item("About",esc(s.note))+item("Spot",`Faces ${comp(s.f)}. Ideal faces ${s.sz[0]}–${s.sz[1]} ft. Swell comes from the CDIP nearshore model, already sheltered, so no swell window is applied.`)};
+  if(k==="swell"){const c0=s.hr[TI].cs[0];return{t:"About the swell",h:item("Chart","Wedges show where each swell comes from, shading the swell window, the arrow the wind.")+(c0&&c0.src?item("Source",nsNote(c0)):"")}}
+  if(P)return{t:"About the physics",h:item("Breaks when",`Below about a 1 ft tide on ${f1(P.lo)} ft of swell; at mid tide (3 ft) it needs about ${f1(P.mid)} ft.`)
+    +item("Sandbar",`About ${Math.round(P.crestFt)} ft under zero tide. ${P.p.crestNote}.`)
+    +item("Best swell",`${P.p.best}. `+(P.c.src?`The nearshore swell is already bent and sheltered: from ${Math.round(P.D)}° at 10 m deep.`:P.rc==null?"":`Gets about ${P.rc}% of this swell (from ${Math.round(P.D)}°).`))
+    +item("Wave shape",`${P.p.shape}. ${P.p.shapeNote}.`)
+    +item("Right now",`${P.on?"Breaking":"Too deep"}: ${f1(P.H)} ft at ${Math.round(P.T)} s on a ${f1(P.tide)} ft tide; the bar needs ${f1(P.nd)} ft. From the ${P.src}.`)
+    +item("Score","When the bar is too deep, Cloudbreak rates Flat whatever the wind.")+`<p class="snote">${INFO}<span>${P.foot}</span></p>`};
+  return{t:"",h:""}}
+function detail(s){const h=s.hr[TI],LOC=LOCAL_ON&&s.local;
   if(!s.ok)return`<div class="det"><button class="back" data-back="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All spots</button><h2>${esc(s.n)}</h2><p class="note">No wave data close enough to rate this spot.</p></div>`;
   const tide=h.tide,nx=s.tide&&s.tide[Math.min(TI+1,s.tide.length-1)],trend=tide==null||nx==null?"":nx>tide+0.05?"rising":nx<tide-0.05?"falling":"slack";
   const nb=BUOYS.map((b,k)=>({b,d:DATA.buoys[k]})).filter(o=>o.d.ok).sort((a,c)=>dist2(a.b,s)-dist2(c.b,s))[0];
   const sst=s.m.sst[TI],dom=h.dom;
   return`<div class="det"><button class="back" data-back="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All spots</button>
   <div class="hcard" style="--rc:${rtCol(h.cls)}"><button class="hstar" data-fav="${s.idx}" aria-pressed="${FAVS.has(s.n)}" aria-label="${FAVS.has(s.n)?"Remove from favorites":"Save to favorites"}">${FAVS.has(s.n)?"★":"☆"}</button>
-   <div class="hctop"><div class="hring" style="--p:${h.face<1?0:Math.round(shown(h.rate)*10)}"><b>${h.face<1?"\u2013":shown(h.rate).toFixed(1)}</b></div><div><h2>${esc(s.n)}</h2><p class="hsub">${REG[s.r]} · ${esc(s.t)} · ${fmt(TI)}</p></div></div>
+   <div class="hctop"><div class="hring" style="--p:${h.face<1?0:Math.round(shown(h.rate)*10)}"><b>${h.face<1?"\u2013":shown(h.rate).toFixed(1)}</b></div><div><h2>${esc(s.n)}${LOC?`<button class="ibtn" data-pop="info:spot" aria-label="About ${esc(s.n)}">i</button>`:""}</h2><p class="hsub">${REG[s.r]} · ${esc(s.t)} · ${fmt(TI)}</p></div></div>
    <div class="hchips"><span class="hpill${RT[h.cls].dk?" dk":""}"><i></i>${RT[h.cls].n}</span>${h.face<1?"":`<span class="hchip"><b>${faceText(h.face)}</b></span>${dom?`<span class="hchip">${Math.round(dom.p)} s</span><span class="hchip">${comp(dom.d)} ${Math.round(dom.d)}\u00b0</span>`:""}`}</div>
    ${(()=>{const t=pctText(s,h);return t?`<p class="hpct">${t}</p>`:""})()}
    <p class="hline">${summary(s,h,tide,trend,sst)}</p>${nb?`<p class="hbuoy">${esc(nb.b.n)} · ${nb.d.hs[nb.d.hs.length-1].toFixed(1)} ft · ${Math.round(nb.d.tp[nb.d.tp.length-1])} s · ${ageText(nb.d)}</p>`:""}</div>
@@ -1085,13 +1099,13 @@ function detail(s){const h=s.hr[TI];
   <div><p class="lab" style="margin-bottom:8px">Forecast</p>${dayCards(s)}</div>
   ${card("Outlook",fmt(TI),cardHead(Math.round(spotKJ(h))+" kJ",RT[h.cls].n)+dayChart(s),"Bar height is wave energy; colour is the rating.")}
   ${card("Intraday Forecast","",`<div class="steprow"><div class="seg2" role="group" aria-label="Table interval"><button data-step="3" aria-pressed="${S.step===3}">3-hour</button><button data-step="1" aria-pressed="${S.step===1}">Hourly</button></div><div class="seg2" role="group" aria-label="Scoring version"><button data-model="current" aria-pressed="${CUR}">Current</button><button data-model="original" aria-pressed="${!CUR}">Original</button></div></div>${hourly(s)}`)}
-  ${(()=>{const c0=h.cs[0];return card("Swell Breakdown",fmt(TI),(c0?cardHead(`${c0.h.toFixed(1)} ft`,`${Math.round(c0.p)} s ${comp(c0.d)} ${Math.round(c0.d)}\u00b0 \u00b7 primary`):"")+spectra(s),c0?"Wedges: where each swell comes from. Shading: the swell window. Arrow: wind."+(c0.src?" "+nsNote(c0):""):"")})()}
+  ${(()=>{const c0=h.cs[0];return card("Swell Breakdown",fmt(TI),(c0?cardHead(`${c0.h.toFixed(1)} ft`,`${Math.round(c0.p)} s ${comp(c0.d)} ${Math.round(c0.d)}\u00b0 \u00b7 primary`):"")+spectra(s),c0?"Wedges: where each swell comes from. Shading: the swell window. Arrow: wind."+(c0.src?" "+nsNote(c0):""):"",LOC?"swell":null)})()}
   ${driftSection(s)}
   ${waterSection(s)}
   ${card("7-Day Forecast","",fcChart(s),"Bars: surf height, coloured by rating. Line: tide.")}
   ${bestWindowsView(s)}
   ${whyScore(s)}
-  <p class="note">${esc(s.note)} Faces ${comp(s.f)}. Accepts swell from ${s.w.map(([a,b])=>`${comp(a)} to ${comp(b)}`).join(" and ")}; ideal faces ${s.sz[0]}–${s.sz[1]} ft.</p>
+  ${LOC?"":`<p class="note">${esc(s.note)} Faces ${comp(s.f)}. Accepts swell from ${s.w.map(([a,b])=>`${comp(a)} to ${comp(b)}`).join(" and ")}; ideal faces ${s.sz[0]}–${s.sz[1]} ft.</p>`}
   <button class="savess" data-ss="1">Save Session</button></div>`}
 const buoyAge=d=>(Date.now()/1000-d.t[d.t.length-1])/60;
 function ageText(d){const m=Math.max(0,Math.round(buoyAge(d)));return m<90?`${m} min ago`:`${Math.round(m/60)} h ago`}
