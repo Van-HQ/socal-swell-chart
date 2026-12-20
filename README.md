@@ -8,6 +8,7 @@ A swell map and surf-spot rater for Southern California, Point Conception to the
 - Swell, wind and water temperature: Open-Meteo marine and weather forecast APIs
 - Live buoys: Scripps CDIP (THREDDS realtime files)
 - Tides: NOAA CO-OPS predictions
+- Cloudbreak's sandbar check (Local Spots): NOAA's Los Angeles tide gauge and the Long Beach Channel buoy (CDIP 215)
 
 All data is fetched in the browser each time the page loads. The forecast is cached for an hour.
 
