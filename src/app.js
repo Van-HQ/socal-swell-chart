@@ -651,7 +651,13 @@ const SBP=[{k:"h",n:"Height",min:0,max:12,st:0.1,g:"Swell",f:v=>v.toFixed(1)+" f
   {k:"ws",n:"Speed",min:0,max:30,st:1,g:"Wind",f:v=>Math.round(v)+" kt"},{k:"wd",n:"From",min:0,max:355,st:5,f:(v,o,s)=>`${comp(v)} · ${windScore(s,o.ws,v).word.replace("Cross-","x-")}`},
   {k:"tide",n:"Height",min:-1.5,max:7,st:0.1,g:"Tide",f:v=>v.toFixed(1)+" ft"}];
 const rnd=(v,st)=>Math.round(v/st)*st;
-function sbRate(s,o){const cs=SB.others.slice();if(o.h>=0.15){const df=dirFactor(s,o.d);cs.unshift({k:"Primary swell",h:o.h,p:o.p,d:o.d,df,face:breaker(o.h,o.p)*df*s.g})}const L=s.live&&s.live[SB.hr];return rateCore(s,cs,o.ws,o.wd,s.tide?o.tide:null,L&&{tide:o.tide+L.tide-s.tide[SB.hr],tsrc:L.tsrc,swell:null})}
+// A LOCAL peak's nearshore swell is already sheltered: no swell window or gain, and its 21 m height (and the buoy's, for
+// the sandbar check) scales with the slider. The sandbar check keeps the hour's measured tide gap, as the real score does.
+function sbRate(s,o){const cs=SB.others.slice(),real=s.hr[SB.hr],pr=real.cs.find(c=>c.k==="Primary swell"),k=pr&&pr.h>0?o.h/pr.h:1,g=real.bar;
+  if(o.h>=0.15){if(pr&&pr.src)cs.unshift({k:"Primary swell",h:o.h,p:o.p,d:o.d,df:1,face:breaker(o.h,o.p),h21:pr.h21*k,h10:pr.h10*k,src:pr.src});
+    else{const df=dirFactor(s,o.d);cs.unshift({k:"Primary swell",h:o.h,p:o.p,d:o.d,df,face:breaker(o.h,o.p)*df*s.g})}}
+  const live=g&&s.tide&&(g.tsrc!=="predicted"||g.buoy)?{tide:o.tide+g.tide-s.tide[SB.hr],tsrc:g.tsrc,swell:g.buoy?g.have*k:null}:null;
+  return rateCore(s,cs,o.ws,o.wd,s.tide?o.tide:null,live)}
 function sbLoad(){const s=DATA.spots[SB.spot];if(SB.hr==null){let b=TI;if(!(b>=NOWI&&s.wx.day[b])){b=NOWI;for(let k=NOWI;k<DATA.times.length;k++)if(s.wx.day[k]){b=k;break}}SB.hr=b}
   const i=SB.hr,all=comps(s,i),pr=all.find(c=>c.k==="Primary swell");SB.others=all.filter(c=>c.k!=="Primary swell");
   const q=(v,st,d)=>v==null?d:rnd(v,st),tv=s.tide&&s.tide[i]!=null?s.tide[i]:2.5;
@@ -664,7 +670,7 @@ function sbSegs(s,p){const o=SB.ov,n=60,span=p.max-p.min,ok=[];for(let i=0;i<=n;
 const sbPos=(p,v)=>`calc(${clamp((v-p.min)/(p.max-p.min),0,1).toFixed(4)} * (100% - 18px) + 9px)`;
 function sbHero(s){const real=s.hr[SB.hr],r=SBP.every(q=>SB.ov[q.k]===SB.real[q.k])?real:sbRate(s,SB.ov),sh=shown(r.rate),sr=shown(real.rate);
   return`<div class="bring" style="--rc:${rtCol(r.cls)};--p:${Math.round(sh*10)}"><b>${sh.toFixed(1)}</b></div><div class="sbh"><span class="sbpill" style="background:${rtCol(r.cls)}">${r.face<1?"Flat":RT[r.cls].n}</span><b>${r.face<1?"Flat":faceText(r.face)}</b><small>Forecast for ${fmt(SB.hr)}: ${sr.toFixed(1)} · ${real.face<1?"Flat":RT[real.cls].n}</small></div>`}
-function sbHeat(s){const o=SB.ov,per=[9,10,11,12,13,14,15,16,17,18];let dirs=[];for(let d=150;d<=315;d+=5)if(dirFactor(s,d)>=0.3)dirs.push(d);
+function sbHeat(s){const o=SB.ov,per=[9,10,11,12,13,14,15,16,17,18],ns=s.hr[SB.hr].cs.some(c=>c.src);let dirs=[];for(let d=150;d<=315;d+=5)if(ns||dirFactor(s,d)>=0.3)dirs.push(d);   // nearshore swell: no swell window
   if(dirs.length>7){const t=[];for(let i=0;i<7;i++)t.push(dirs[Math.round(i*(dirs.length-1)/6)]);dirs=[...new Set(t)]}
   const nd=dirs.reduce((b,d)=>Math.abs(d-o.d)<Math.abs(b-o.d)?d:b,dirs[0]),np=per.reduce((b,p)=>Math.abs(p-o.p)<Math.abs(b-o.p)?b:p,per[0]);
   let h=`<div class="sbheat" style="grid-template-columns:58px repeat(${per.length},1fr)"><em></em>${per.map(p=>`<em>${p}${p===per[0]?" s":""}</em>`).join("")}`;
