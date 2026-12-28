@@ -1171,12 +1171,12 @@ function howView(){return`<div class="det"><h2>How spots are rated</h2>
   <p class="note">Model estimates, not cam reports. Sandbars, kelp and local shadowing are invisible to it. Spot windows and gains are starting values to tune.</p>
   <p class="note">Data: Open-Meteo, Scripps CDIP, NOAA CO-OPS, NWS. Map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap; terrain from Mapzen, USGS and NOAA; satellite imagery © Esri, Maxar, Earthstar Geographics.</p></div>`}
 let lastRender=0;
-function render(fromPlay){if(!DATA)return;if(!fromPlay)shadeBar();const b=$("body"),keep=b.scrollTop,vh=b.clientHeight;
+function render(fromPlay){if(!DATA)return;if(!fromPlay)shadeBar();const b=$("body"),keep=b.scrollTop,vh=b.clientHeight,ds=b.querySelector(".dcards"),dayX=ds?ds.scrollLeft:0;
   for(const t of ["spots","best","cmp","sbox","buoys","how"])$("tab-"+t).setAttribute("aria-selected",S.tab===t);
   if(S.tab==="sbox"&&S.sel==null&&!SB.dirty&&b.querySelector("#sbox")){peekRender();if(POP.k)popRender();return}
   /* Swapping the whole body briefly makes it shorter, which on some phones throws the scroll position back to the top (it showed when playing the timeline while scrolled down). A spacer keeps it tall enough for one frame so the position holds. */
   b.innerHTML=(S.tab==="buoys"?buoyView():S.tab==="how"?howView(): S.sel!=null?detail(DATA.spots[S.sel]):S.tab==="best"?bestView():S.tab==="cmp"?cmpView():S.tab==="sbox"?sbView():listView())+(keep>0?`<div id="slock" style="height:${keep+vh}px" aria-hidden="true"></div>`:"");
-  if(S.tab==="sbox")SB.dirty=false;b.scrollTop=keep;if(keep>0)requestAnimationFrame(()=>{const l=document.getElementById("slock");if(l)l.remove()});lastRender=Date.now();peekRender();if(POP.k)popRender();
+  if(S.tab==="sbox")SB.dirty=false;b.scrollTop=keep;if(dayX){const d=b.querySelector(".dcards");if(d)d.scrollLeft=dayX}if(keep>0)requestAnimationFrame(()=>{const l=document.getElementById("slock");if(l)l.remove()});lastRender=Date.now();peekRender();if(POP.k)popRender();
   const ch=b.querySelector(".chips"),on=ch&&ch.querySelector('[aria-pressed="true"]');if(on)ch.scrollLeft=Math.max(0,on.offsetLeft-ch.offsetLeft-(ch.clientWidth-on.offsetWidth)/2)}
 $("body").addEventListener("input",e=>{const id=e.target.id;if(!DATA||!SB.ov||!id||!id.startsWith("sb-"))return;SB.ov[id.slice(3)]=+e.target.value;sbPatch()});
 $("body").addEventListener("change",e=>{if(e.target.id==="sbspot"){SB.spot=+e.target.value;SB.hr=null;sbLoad();SB.dirty=true;render();return}if(e.target.id==="sbhr"){SB.hr=+e.target.value;sbLoad();SB.dirty=true;render();return}

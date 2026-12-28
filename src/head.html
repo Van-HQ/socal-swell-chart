@@ -250,10 +250,9 @@ td.num,th.num{text-align:right;padding-right:0}
 .dcards{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
 .dcards::-webkit-scrollbar{display:none}
 .dcard{flex:none;min-width:92px;display:flex;flex-direction:column;gap:0;align-items:flex-start;text-align:left;border:1px solid var(--line);background:var(--raise);border-radius:16px;padding:12px 12px}
-.dcard[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
-.dcard[aria-pressed="true"] .dseg{background:var(--accent-ink);border-radius:6px;box-shadow:0 0 0 3px var(--accent-ink)}
+.dcard[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .dcard .dn{font-size:12px;color:var(--muted)}
-.dcard[aria-pressed="true"] .dn{color:color-mix(in srgb,var(--accent-ink) 80%,var(--accent))}
+.dcard[aria-pressed="true"] .dn{color:var(--ink)}
 .dcard .dh{font-weight:600;font-size:16px;white-space:nowrap;margin:3px 0 8px}
 .dcard .dseg{display:flex;gap:3px;width:100%}
 .dcard .dseg i{flex:1;height:5px;border-radius:3px}
