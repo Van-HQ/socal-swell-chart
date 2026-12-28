@@ -714,7 +714,7 @@ function sbView(){sbEnsure();const s=DATA.spots[SB.spot],o=SB.ov,ok=DATA.spots.f
   <div id="sbmatch" class="sbms">${sbMatch(s)}</div></div>${foot()}`}
 function fcChart(s){const T=DATA.times,W=372,H=176,x0=24,bw=(W-x0-4)/T.length,x=i=>x0+i*bw,top=18,base=112,mx=Math.max(6,Math.ceil(Math.max(...s.hr.map(h=>h.face)))),y=v=>base-(v/mx)*(base-top);
   let g="";
-  for(let i=0;i<T.length;i++){if(s.wx.day[i]===0)g+=`<rect x="${x(i).toFixed(1)}" y="${top}" width="${(bw+.05).toFixed(2)}" height="${H-top-14}" fill="var(--night)"/>`}
+  for(let i=0;i<T.length;i++){if(nightOf(s)[i])g+=`<rect x="${x(i).toFixed(1)}" y="${top}" width="${(bw+.05).toFixed(2)}" height="${H-top-14}" fill="var(--night)"/>`}
   for(let v=0;v<=mx;v+=mx>10?4:2)g+=`<line x1="${x0}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width=".6"/><text x="${x0-4}" y="${y(v)+3.5}" font-size="10" text-anchor="end" fill="var(--muted)">${v}</text>`;
   for(let i=0;i<T.length;i+=24){const p=tparts(T[i]);g+=`<text x="${x(i)+3}" y="13" font-size="10" fill="var(--muted)">${DOW[p.dow]} ${p.d}</text>`}
   s.hr.forEach((h,i)=>{if(h.face>0.05)g+=`<rect x="${x(i).toFixed(1)}" y="${y(h.face).toFixed(1)}" width="${(bw+.05).toFixed(2)}" height="${(base-y(h.face)).toFixed(1)}" fill="${rtCol(h.cls)}"/>`});
@@ -739,11 +739,11 @@ function hourly(s){const T=DATA.times,cur=T[TI].slice(0,10),day=dayIdx().find(x=
     const face=grp.reduce((t,j)=>t+s.hr[j].face,0)/n,rate=grp.reduce((t,j)=>t+s.hr[j].rate,0)/n,cls=clsOf(face,rate),wsv=grp.map(j=>s.wx.ws[j]).filter(v=>v!=null),ws=wsv.length?wsv.reduce((t,v)=>t+v,0)/wsv.length:null,wd=s.wx.wd[mid];
     const h0=hourOf(k),h1=h0+n,label=step===1?h12(h0):`${h0%12||12}–${h1%12||12} ${h1<12?"AM":"PM"}`;
     const tide=step===1?(hm.tide==null?"\u2013":hm.tide.toFixed(1)):(s.hr[k].tide==null?"\u2013":`${s.hr[k].tide.toFixed(1)}\u2192${s.hr[grp[n-1]].tide.toFixed(1)}`);
-    return`<button class="hrow${step===3?" w3":""}${grp.includes(TI)?" on":""}${grp.some(j=>s.wx.day[j])?"":" night"}" data-time="${grp.includes(TI)?TI:mid}" title="${RT[cls].n}"><span>${label}</span><span class="hs"><i class="dot" style="background:${rtCol(cls)}"></i>${faceText(face)}</span>
+    return`<button class="hrow${step===3?" w3":""}${grp.includes(TI)?" on":""}${grp.some(j=>!nightOf(s)[j])?"":" night"}" data-time="${grp.includes(TI)?TI:mid}" title="${RT[cls].n}"><span>${label}</span><span class="hs"><i class="dot" style="background:${rtCol(cls)}"></i>${faceText(face)}</span>
     <span>${hm.dom?`${hm.dom.h.toFixed(1)} ft<small>${Math.round(hm.dom.p)} s ${comp(hm.dom.d)}</small>`:"\u2013"}</span><span>${ws==null?"\u2013":`${Math.round(ws)} kt ${arrow(wd)}<small>${hm.w.word}</small>`}</span><span class="num">${tide}</span><span class="num"><b>${shown(rate).toFixed(1)}</b></span></button>`}).join("")}</div>`}
 function dayChart(s){const T=DATA.times,cur=T[TI].slice(0,10),ks=dayIdx().find(x=>x.d===cur).idx,n=ks.length,W=372,H=306,x0=4,bw=(W-8)/n,x=h=>x0+h*bw,xc=h=>x0+(h+0.5)*bw;
   const kj=ks.map(k=>spotKJ(s.hr[k])),mx=Math.max(20,...kj),top=10,base=74;let g="";
-  ks.forEach((k,i)=>{if(s.wx.day[k]===0)g+=`<rect x="${x(i).toFixed(1)}" y="2" width="${(bw+.05).toFixed(2)}" height="${H-22}" fill="var(--night)"/>`});
+  ks.forEach((k,i)=>{if(nightOf(s)[k])g+=`<rect x="${x(i).toFixed(1)}" y="2" width="${(bw+.05).toFixed(2)}" height="${H-22}" fill="var(--night)"/>`});
   ks.forEach((k,i)=>{const bh=Math.max(2,kj[i]/mx*(base-top));g+=`<rect x="${(x(i)+1).toFixed(1)}" y="${(base-bh).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${rtCol(s.hr[k].cls)}" opacity="${k===TI?1:.62}"/>`;
     g+=`<rect x="${x(i).toFixed(1)}" y="${base+22}" width="${(bw+.05).toFixed(2)}" height="4" fill="${rtCol(s.hr[k].cls)}"/>`});
   g+=`<text x="${x0+8}" y="${base+14}" font-size="9.5" fill="var(--muted)">kJ</text>`;
@@ -996,7 +996,7 @@ function popClose(){POP.k=null;if(popEl)popEl.hidden=true}
 /* Scrollable week charts for the Wind and Tide pop-ups. One column per hour, PW px wide, so the two line up. */
 const PW=34;
 const msOf=t=>Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10),+t.slice(11,13),+t.slice(14,16)||0);
-function popBack(s,n,H){let g="";for(let k=0;k<n;k++)if(s.wx.day[k]===0)g+=`<rect x="${k*PW}" y="2" width="${PW}" height="${H-22}" fill="var(--night)"/>`;
+function popBack(s,n,H){let g="";for(let k=0;k<n;k++)if(nightOf(s)[k])g+=`<rect x="${k*PW}" y="2" width="${PW}" height="${H-22}" fill="var(--night)"/>`;
   g+=`<rect x="${TI*PW}" y="2" width="${PW}" height="${H-22}" rx="3" fill="var(--ink)" opacity=".1"/>`;
   g+=`<line x1="${(NOWI+.5)*PW}" x2="${(NOWI+.5)*PW}" y1="2" y2="${H-20}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 3"/>`;return g}
 function popAxis(n,H){const T=DATA.times;let g="";
@@ -1171,7 +1171,7 @@ function howView(){return`<div class="det"><h2>How spots are rated</h2>
   <p class="note">Model estimates, not cam reports. Sandbars, kelp and local shadowing are invisible to it. Spot windows and gains are starting values to tune.</p>
   <p class="note">Data: Open-Meteo, Scripps CDIP, NOAA CO-OPS, NWS. Map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap; terrain from Mapzen, USGS and NOAA; satellite imagery © Esri, Maxar, Earthstar Geographics.</p></div>`}
 let lastRender=0;
-function render(fromPlay){if(!DATA)return;const b=$("body"),keep=b.scrollTop,vh=b.clientHeight;
+function render(fromPlay){if(!DATA)return;if(!fromPlay)shadeBar();const b=$("body"),keep=b.scrollTop,vh=b.clientHeight;
   for(const t of ["spots","best","cmp","sbox","buoys","how"])$("tab-"+t).setAttribute("aria-selected",S.tab===t);
   if(S.tab==="sbox"&&S.sel==null&&!SB.dirty&&b.querySelector("#sbox")){peekRender();if(POP.k)popRender();return}
   /* Swapping the whole body briefly makes it shorter, which on some phones throws the scroll position back to the top (it showed when playing the timeline while scrolled down). A spacer keeps it tall enough for one frame so the position holds. */

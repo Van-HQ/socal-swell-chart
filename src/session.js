@@ -51,7 +51,7 @@ function ssDraw(){const s=SS.s,c=document.getElementById("ssc");if(!c)return;con
   const hasT=!!s.tide,OH=hasT?398:270,OY=244;card(OY,OH,"OUTLOOK");
   const dk=day.idx.filter(k=>s.hr[k]),n2=dk.length,X0=42,CW=(W-84)/n2,xi=i=>X0+i*CW,xc=i=>X0+(i+.5)*CW,i0=dk.indexOf(ks[0]),i1=dk.indexOf(ks[n-1]);
   const top=OY+52,bot=OY+OH-34,kj=dk.map(k=>spotKJ(s.hr[k])),mxk=Math.max(20,...kj),base=OY+112;
-  dk.forEach((k,i)=>{if(s.wx.day[k]===0){ctx.fillStyle="rgba(0,0,0,.30)";ctx.fillRect(xi(i),top-6,CW+.3,bot-top+12)}});
+  dk.forEach((k,i)=>{if(nightOf(s)[k]){ctx.fillStyle="rgba(0,0,0,.30)";ctx.fillRect(xi(i),top-6,CW+.3,bot-top+12)}});
   if(i0>=0){rr(xi(i0)-1,top-6,(i1-i0+1)*CW+2,bot-top+12,6);ctx.fillStyle="rgba(255,255,255,.07)";ctx.fill();ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=1.3;ctx.stroke()}
   dk.forEach((k,i)=>{const on=k>=SS.a&&k<=SS.b,bh=Math.max(2,kj[i]/mxk*(base-top-4)),rc=ssCss("--r-"+RT[s.hr[k].cls].k)||"#888";ctx.globalAlpha=on?1:.62;ctx.fillStyle=rc;rr(xi(i)+1,base-bh,CW-2,bh,2);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=rc;ctx.fillRect(xi(i),base+22,CW+.3,4)});
   tx("kJ",X0+2,base+14,font(400,10),MUT);

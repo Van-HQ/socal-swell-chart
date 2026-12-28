@@ -264,7 +264,7 @@ td.num,th.num{text-align:right;padding-right:0}
 .srow .num{text-align:right}
 .rose{display:block;width:100%;height:auto}
 .hours{display:flex;flex-direction:column;margin-top:8px}
-.hrow{display:grid;grid-template-columns:44px 66px minmax(0,1fr) 72px 30px 38px;gap:8px;align-items:center;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:8px 0;font-size:13px}
+.hrow{display:grid;grid-template-columns:43px 66px minmax(0,1fr) 80px 26px 32px;gap:4px;align-items:center;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:8px 0;font-size:13px}
 .hrow>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hrow .hs{display:flex;align-items:center;gap:4px;font-weight:600}
 .hrow .dot{width:8px;height:8px}
@@ -274,7 +274,8 @@ td.num,th.num{text-align:right;padding-right:0}
 .hrow.night{color:var(--muted)}
 .hrow.on{background:var(--raise);border-radius:6px;padding-inline:8px;margin-inline:-8px;border-top-color:transparent}
 .hrow.on+.hrow{border-top-color:transparent}
-.hrow.w3{grid-template-columns:54px 52px minmax(0,1fr) 54px 58px 34px;gap:4px}
+.hrow.w3{grid-template-columns:54px 64px minmax(0,1fr) 47px 56px 32px;gap:3px}
+.hrow>span:nth-child(4) small{white-space:normal}
 .steprow{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.steprow>.seg2:only-child{margin-left:auto}
 .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .favb{flex:none;white-space:nowrap}
@@ -521,7 +522,7 @@ button.tile:disabled{cursor:default;opacity:.6}
 </div>
 <script>
 const LAND=[[-1213009,357000,31,-29,108,-152,0,-169,180,0,180,-84,180,-51,180,-34,216,-152,36,17,-36,51,72,17,180,-51,108,-85,144,-236,108,-34,288,-506,360,-321,288,-287,324,-287,252,0,180,-34,180,-118,360,34,216,-152,72,-135,108,-152,36,-338,72,34,72,-68,108,-219,36,-34,72,-68,-108,-34,-36,-84,-108,-17,-36,51,36,202,-72,152,-72,-320,-180,-439,-72,-136,-36,-236,108,-152,108,-101,252,-220,612,-236,252,-186,72,-17,36,51,0,84,36,51,252,-17,180,-17,108,-50,180,-152,72,-34,144,0,36,-51,72,-50,108,-321,36,-338,-36,-388,-72,-338,-252,-692,-36,-254,36,-84,144,34,72,-68,72,-152,72,-84,108,-34,72,-101,-36,-136,-36,-253,-72,-371,-108,-237,108,-152,108,-169,144,-219,-36,-253,-72,-203,-180,-304,-108,-270,-36,-152,0,-118,108,-118,144,-102,252,17,180,0,216,-135,216,-51,252,-135,180,-304,180,-405,180,-84,108,84,180,0,1332,169,1224,17,360,34,432,-135,540,33,144,-50,144,33,180,-118,72,0,72,-17,144,-84,36,-34,72,-17,72,17,108,0,108,-17,216,-135,108,-17,108,-118,36,17,216,0,108,-51,0,34,36,34,0,34,36,17,36,0,252,16,36,17,144,-17,360,-118,108,-34,108,-50,108,-17,144,0,36,34,36,17,72,33,0,17,36,34,0,17,108,34,216,33,180,-16,108,33,72,0,36,17,216,-17,144,-67,72,0,36,17,72,17,72,-51,180,-152,72,0,108,-51,36,-34,144,-16,72,-17,72,-17,36,-34,36,-34,36,-17,36,0,36,34,36,-17,36,-17,72,-50,108,-135,72,17,72,-34,108,-102,72,-67,108,-51,72,-84,36,-34,36,-17,36,17,72,17,36,-17,72,-34,72,-50,72,-68,108,-135,108,-51,72,-33,72,-51,108,-51,72,17,72,17,72,-68,108,-135,36,-101,36,-101,36,-17,-36,-68,36,-84,72,-135,108,-135,36,-135,72,-102,36,-84,36,-17,36,-34,36,-84,36,0,36,34,0,33,36,-17,36,-16,-36,-34,36,-17,72,-17,432,-253,252,-152,216,-68,36,51,-108,17,-72,17,0,33,36,0,144,-33,108,-34,288,-135,252,-34,288,-169,108,0,216,-67,216,-119,180,-33,72,17,72,-17,72,-34,108,0,108,-17,180,-17,108,-34,108,0,252,-135,216,-202,36,16,0,34,72,17,36,0,0,51,36,34,0,50,36,17,108,17,180,17,72,67,180,0,252,-33,144,33,108,-16,36,33,0,51,108,0,288,-17,288,-17,36,34,144,0,72,-17,144,34,108,-34,144,17,288,-169,324,-236,396,-490,180,-439,144,-321,108,-219,36,-68,36,-84,0,-186,-36,-118,-108,-85,-36,-67,-108,-68,-72,-101,72,-101,72,-85,36,-135,72,-17,36,-50,72,16,72,34,108,-34,108,-16,72,-85,252,-67,144,-51,144,-51,108,-67,108,50,36,0,-36,34,0,51,72,-17,0,84,-36,152,36,119,-36,67,72,-34,108,68,36,50,72,-16,72,33,108,17,108,17,72,-219,36,-68,72,51,0,-68,72,-84,108,0,-36,101,-36,101,-180,119,108,0,144,-68,108,68,216,-51,324,-152,288,-118,1116,-963,468,-270,504,-152,576,-321,468,-321,432,-439,180,-101,468,-219,144,-119,576,-506,864,-557,1476,-1689,396,-574,252,-726,108,-118,72,-169,72,-135,144,-845,36,-236,-36,-321,-72,-67,-72,50,-108,-135,36,-152,216,-388,36,-203,0,-169,-36,-456,36,-101,108,-169,72,-50,0,371,144,118,144,68,324,17,0,-118,108,-85,180,-118,144,-51,144,-185,0,-186,144,-321,0,-135,-108,-68,-108,68,-72,236,-108,220,-108,202,-108,102,-36,152,-180,84,-36,68,-144,0,-144,-68,-72,-101,36,-118,324,-17,252,-135,144,-237,144,-304,36,-219,0,-254,72,-287,0,-270,36,-219,0,-186,36,-169,108,-169,180,-337,144,-355,504,-912,144,-118,432,-101,180,-85,144,-135,108,-152,180,-405,180,-456,108,-625,0,-354,108,-220,252,-253,360,-85,360,-17,108,-118,36,-304,0,-253,180,-68,180,-16,252,-119,180,-202,180,-51,360,-67,108,-152,0,-203,-36,-203,-72,-304,-108,-185,-108,-186,-180,-101,-180,33,-288,169,-432,85,108,-135,252,-288,252,-16,144,-68,72,-51,144,-185,72,-186,-108,-270,-36,-169,-36,-152,216,-203,-252,0,-144,-33,36,0,-36,-102,72,-135,216,-152,72,-101,360,-270,7,-10,8099,0,0,42000,-55009,0],[-1186050,334766,36,-51,72,-50,36,-68,72,-67,36,-51,72,-17,0,-84,72,-17,72,-34,144,0,72,-34,72,0,72,-17,72,-50,36,17,72,-17,72,-17,72,-17,36,-34,0,-135,72,-152,36,-51,-36,-16,-72,-85,0,-34,-36,-101,72,-118,108,-135,72,-102,432,-67,108,34,360,0,108,-51,72,-17,108,-67,180,-68,144,17,0,51,108,33,-72,51,36,51,36,0,-72,168,-72,68,-72,0,-36,17,0,34,-36,101,-108,84,-144,102,-72,118,-36,0,-36,67,36,34,0,68,-36,34,-36,16,-72,0,-72,68,-72,-17,-252,118,-108,0,-36,17,-108,0,-36,34,-72,17,-72,51,-36,33,-36,-17,-36,68,-72,0,-36,-34,-36,-17,-36,-17,-36,17,-36,51,0,34,-72,33,-108,51,-72,68,-36,33,-72,68,-36,0,-72,-17,-144,-17,-72,17,-108,17,-72,-17,-108,17,-72,0],[-1199334,340608,36,-50,72,-17,36,34,72,-17,144,-68,108,-101,108,-68,0,-84,-108,-152,36,-68,0,-101,72,-118,108,-17,144,-101,108,17,144,-34,72,-68,180,34,108,-34,180,0,108,-17,72,51,108,0,216,-34,72,17,72,68,72,0,144,50,36,34,72,17,72,51,108,34,324,0,360,16,72,51,216,17,108,84,36,102,36,67,108,51,72,84,-108,68,-324,152,-108,-51,-108,-17,-216,-101,0,-101,-72,-85,-180,-67,-216,50,-108,-17,-108,34,-72,0,-72,85,-108,50,-72,85,-216,67,-36,-33,-72,67,-108,0,-72,34,-288,0,-180,-34,-180,34,-108,84,-216,68,-288,34,-180,0,-144,50,-36,-67,0,-51,-108,-68],[-1186086,330139,144,0,72,-101,72,-152,36,-203,180,-152,72,-84,36,-68,0,-185,108,-135,36,-17,144,-186,108,-84,0,-119,72,-152,108,-50,144,-68,252,-202,108,-17,108,-135,36,0,144,67,72,34,36,67,144,51,216,-84,144,17,-108,101,-216,203,-252,151,-432,338,-180,169,-144,68,-216,202,-108,169,-288,270,-72,169,-108,34,-36,135,0,51,-108,84,-144,-34,-36,68,-144,-51,0,-169],[-1202502,340017,144,-101,108,-34,72,-118,72,-34,108,-202,108,-85,36,-67,108,-152,216,-101,180,-102,108,-67,144,-17,0,67,72,68,216,0,108,51,216,16,288,203,216,68,288,0,0,118,-108,67,0,237,-288,-34,-252,101,-144,135,0,119,72,135,-36,84,-144,0,-144,-118,-216,-68,-396,68,-108,-17,-144,-84,-108,-85,-144,17,-144,-34,-180,51,-180,-17,-144,-68],[-1195806,332757,72,-102,0,-67,72,-68,0,-50,216,-152,216,-34,72,-68,144,0,72,-50,36,16,36,0,144,-33,36,17,108,0,108,33,72,0,72,34,0,85,-108,101,-180,152,-216,67,-36,34,-108,-17,-144,102,-216,101,-108,-51,-72,0,-108,-84,-144,67,-36,-33],[-1204482,340355,36,-50,72,-17,144,-34,72,67,108,0,108,-67,108,-17,108,-68,108,-16,108,33,432,0,0,85,-36,67,-72,68,-108,67,-72,17,-72,-33,-108,16,-72,51,72,68,-36,50,-36,68,-72,50,0,-50,-108,-102,-144,-67,-108,-34,-108,34,-216,-152,-108,-34],[-1182702,337282,108,51,72,33,0,102,36,34,36,-152,-144,-51,-36,-51,36,-84,144,-17,-36,84,108,51,-72,220,216,67,-36,84,-72,-16,-108,-34,-36,-34,-72,17,-108,-118,-36,-68,0,-118],[-1172550,324212,36,-101,36,-34,0,-84,36,-101,36,0,0,152,-36,101,-36,34,-72,33]];
-const BUILD="1798494849";
+const BUILD="1798498507";
 // Spot catalog, north to south. Each row:
 // [name, region, lat, lon, facing (deg the break looks toward), swell window key, gain, type, tide, size key, note]
 // Windows and sizes are named presets below. Gain scales the surf-height estimate (focus above 1, shelter below 1).
@@ -1381,7 +1382,7 @@ function sbView(){sbEnsure();const s=DATA.spots[SB.spot],o=SB.ov,ok=DATA.spots.f
   <div id="sbmatch" class="sbms">${sbMatch(s)}</div></div>${foot()}`}
 function fcChart(s){const T=DATA.times,W=372,H=176,x0=24,bw=(W-x0-4)/T.length,x=i=>x0+i*bw,top=18,base=112,mx=Math.max(6,Math.ceil(Math.max(...s.hr.map(h=>h.face)))),y=v=>base-(v/mx)*(base-top);
   let g="";
-  for(let i=0;i<T.length;i++){if(s.wx.day[i]===0)g+=`<rect x="${x(i).toFixed(1)}" y="${top}" width="${(bw+.05).toFixed(2)}" height="${H-top-14}" fill="var(--night)"/>`}
+  for(let i=0;i<T.length;i++){if(nightOf(s)[i])g+=`<rect x="${x(i).toFixed(1)}" y="${top}" width="${(bw+.05).toFixed(2)}" height="${H-top-14}" fill="var(--night)"/>`}
   for(let v=0;v<=mx;v+=mx>10?4:2)g+=`<line x1="${x0}" x2="${W-4}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width=".6"/><text x="${x0-4}" y="${y(v)+3.5}" font-size="10" text-anchor="end" fill="var(--muted)">${v}</text>`;
   for(let i=0;i<T.length;i+=24){const p=tparts(T[i]);g+=`<text x="${x(i)+3}" y="13" font-size="10" fill="var(--muted)">${DOW[p.dow]} ${p.d}</text>`}
   s.hr.forEach((h,i)=>{if(h.face>0.05)g+=`<rect x="${x(i).toFixed(1)}" y="${y(h.face).toFixed(1)}" width="${(bw+.05).toFixed(2)}" height="${(base-y(h.face)).toFixed(1)}" fill="${rtCol(h.cls)}"/>`});
@@ -1406,11 +1407,11 @@ function hourly(s){const T=DATA.times,cur=T[TI].slice(0,10),day=dayIdx().find(x=
     const face=grp.reduce((t,j)=>t+s.hr[j].face,0)/n,rate=grp.reduce((t,j)=>t+s.hr[j].rate,0)/n,cls=clsOf(face,rate),wsv=grp.map(j=>s.wx.ws[j]).filter(v=>v!=null),ws=wsv.length?wsv.reduce((t,v)=>t+v,0)/wsv.length:null,wd=s.wx.wd[mid];
     const h0=hourOf(k),h1=h0+n,label=step===1?h12(h0):`${h0%12||12}–${h1%12||12} ${h1<12?"AM":"PM"}`;
     const tide=step===1?(hm.tide==null?"\u2013":hm.tide.toFixed(1)):(s.hr[k].tide==null?"\u2013":`${s.hr[k].tide.toFixed(1)}\u2192${s.hr[grp[n-1]].tide.toFixed(1)}`);
-    return`<button class="hrow${step===3?" w3":""}${grp.includes(TI)?" on":""}${grp.some(j=>s.wx.day[j])?"":" night"}" data-time="${grp.includes(TI)?TI:mid}" title="${RT[cls].n}"><span>${label}</span><span class="hs"><i class="dot" style="background:${rtCol(cls)}"></i>${faceText(face)}</span>
+    return`<button class="hrow${step===3?" w3":""}${grp.includes(TI)?" on":""}${grp.some(j=>!nightOf(s)[j])?"":" night"}" data-time="${grp.includes(TI)?TI:mid}" title="${RT[cls].n}"><span>${label}</span><span class="hs"><i class="dot" style="background:${rtCol(cls)}"></i>${faceText(face)}</span>
     <span>${hm.dom?`${hm.dom.h.toFixed(1)} ft<small>${Math.round(hm.dom.p)} s ${comp(hm.dom.d)}</small>`:"\u2013"}</span><span>${ws==null?"\u2013":`${Math.round(ws)} kt ${arrow(wd)}<small>${hm.w.word}</small>`}</span><span class="num">${tide}</span><span class="num"><b>${shown(rate).toFixed(1)}</b></span></button>`}).join("")}</div>`}
 function dayChart(s){const T=DATA.times,cur=T[TI].slice(0,10),ks=dayIdx().find(x=>x.d===cur).idx,n=ks.length,W=372,H=306,x0=4,bw=(W-8)/n,x=h=>x0+h*bw,xc=h=>x0+(h+0.5)*bw;
   const kj=ks.map(k=>spotKJ(s.hr[k])),mx=Math.max(20,...kj),top=10,base=74;let g="";
-  ks.forEach((k,i)=>{if(s.wx.day[k]===0)g+=`<rect x="${x(i).toFixed(1)}" y="2" width="${(bw+.05).toFixed(2)}" height="${H-22}" fill="var(--night)"/>`});
+  ks.forEach((k,i)=>{if(nightOf(s)[k])g+=`<rect x="${x(i).toFixed(1)}" y="2" width="${(bw+.05).toFixed(2)}" height="${H-22}" fill="var(--night)"/>`});
   ks.forEach((k,i)=>{const bh=Math.max(2,kj[i]/mx*(base-top));g+=`<rect x="${(x(i)+1).toFixed(1)}" y="${(base-bh).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${bh.toFixed(1)}" rx="2" fill="${rtCol(s.hr[k].cls)}" opacity="${k===TI?1:.62}"/>`;
     g+=`<rect x="${x(i).toFixed(1)}" y="${base+22}" width="${(bw+.05).toFixed(2)}" height="4" fill="${rtCol(s.hr[k].cls)}"/>`});
   g+=`<text x="${x0+8}" y="${base+14}" font-size="9.5" fill="var(--muted)">kJ</text>`;
@@ -1663,7 +1664,7 @@ function popClose(){POP.k=null;if(popEl)popEl.hidden=true}
 /* Scrollable week charts for the Wind and Tide pop-ups. One column per hour, PW px wide, so the two line up. */
 const PW=34;
 const msOf=t=>Date.UTC(+t.slice(0,4),+t.slice(5,7)-1,+t.slice(8,10),+t.slice(11,13),+t.slice(14,16)||0);
-function popBack(s,n,H){let g="";for(let k=0;k<n;k++)if(s.wx.day[k]===0)g+=`<rect x="${k*PW}" y="2" width="${PW}" height="${H-22}" fill="var(--night)"/>`;
+function popBack(s,n,H){let g="";for(let k=0;k<n;k++)if(nightOf(s)[k])g+=`<rect x="${k*PW}" y="2" width="${PW}" height="${H-22}" fill="var(--night)"/>`;
   g+=`<rect x="${TI*PW}" y="2" width="${PW}" height="${H-22}" rx="3" fill="var(--ink)" opacity=".1"/>`;
   g+=`<line x1="${(NOWI+.5)*PW}" x2="${(NOWI+.5)*PW}" y1="2" y2="${H-20}" stroke="var(--accent)" stroke-width="1" stroke-dasharray="2 3"/>`;return g}
 function popAxis(n,H){const T=DATA.times;let g="";
@@ -1838,7 +1839,7 @@ function howView(){return`<div class="det"><h2>How spots are rated</h2>
   <p class="note">Model estimates, not cam reports. Sandbars, kelp and local shadowing are invisible to it. Spot windows and gains are starting values to tune.</p>
   <p class="note">Data: Open-Meteo, Scripps CDIP, NOAA CO-OPS, NWS. Map: OpenFreeMap, © OpenMapTiles, data from OpenStreetMap; terrain from Mapzen, USGS and NOAA; satellite imagery © Esri, Maxar, Earthstar Geographics.</p></div>`}
 let lastRender=0;
-function render(fromPlay){if(!DATA)return;const b=$("body"),keep=b.scrollTop,vh=b.clientHeight;
+function render(fromPlay){if(!DATA)return;if(!fromPlay)shadeBar();const b=$("body"),keep=b.scrollTop,vh=b.clientHeight;
   for(const t of ["spots","best","cmp","sbox","buoys","how"])$("tab-"+t).setAttribute("aria-selected",S.tab===t);
   if(S.tab==="sbox"&&S.sel==null&&!SB.dirty&&b.querySelector("#sbox")){peekRender();if(POP.k)popRender();return}
   /* Swapping the whole body briefly makes it shorter, which on some phones throws the scroll position back to the top (it showed when playing the timeline while scrolled down). A spacer keeps it tall enough for one frame so the position holds. */
@@ -1932,7 +1933,7 @@ function ssDraw(){const s=SS.s,c=document.getElementById("ssc");if(!c)return;con
   const hasT=!!s.tide,OH=hasT?398:270,OY=244;card(OY,OH,"OUTLOOK");
   const dk=day.idx.filter(k=>s.hr[k]),n2=dk.length,X0=42,CW=(W-84)/n2,xi=i=>X0+i*CW,xc=i=>X0+(i+.5)*CW,i0=dk.indexOf(ks[0]),i1=dk.indexOf(ks[n-1]);
   const top=OY+52,bot=OY+OH-34,kj=dk.map(k=>spotKJ(s.hr[k])),mxk=Math.max(20,...kj),base=OY+112;
-  dk.forEach((k,i)=>{if(s.wx.day[k]===0){ctx.fillStyle="rgba(0,0,0,.30)";ctx.fillRect(xi(i),top-6,CW+.3,bot-top+12)}});
+  dk.forEach((k,i)=>{if(nightOf(s)[k]){ctx.fillStyle="rgba(0,0,0,.30)";ctx.fillRect(xi(i),top-6,CW+.3,bot-top+12)}});
   if(i0>=0){rr(xi(i0)-1,top-6,(i1-i0+1)*CW+2,bot-top+12,6);ctx.fillStyle="rgba(255,255,255,.07)";ctx.fill();ctx.strokeStyle="rgba(255,255,255,.7)";ctx.lineWidth=1.3;ctx.stroke()}
   dk.forEach((k,i)=>{const on=k>=SS.a&&k<=SS.b,bh=Math.max(2,kj[i]/mxk*(base-top-4)),rc=ssCss("--r-"+RT[s.hr[k].cls].k)||"#888";ctx.globalAlpha=on?1:.62;ctx.fillStyle=rc;rr(xi(i)+1,base-bh,CW-2,bh,2);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle=rc;ctx.fillRect(xi(i),base+22,CW+.3,4)});
   tx("kJ",X0+2,base+14,font(400,10),MUT);
@@ -1977,15 +1978,28 @@ const SPEEDS=[["Slow",1500],["Normal",900],["Fast",450],["Faster",200]];
 const SET=(()=>{const d={speed:1,skip:false,shade:true};try{const j=JSON.parse(localStorage.getItem("swellchart.set")||"null");if(j&&typeof j==="object")Object.assign(d,j)}catch(e){}return d})();
 const setSave=()=>{try{localStorage.setItem("swellchart.set",JSON.stringify(SET))}catch(e){}};
 const playMs=()=>SPEEDS[clamp(SET.speed|0,0,SPEEDS.length-1)][1];
-const refDay=()=>{const s=DATA&&DATA.spots.find(x=>x.ok&&x.wx&&x.wx.day);return s?s.wx.day:null};
-function playStep(){const n=DATA.times.length,rd=refDay();let i=TI>=n-1?NOWI:TI+1;
-  if(SET.skip&&rd){let g=0;while(rd[i]===0&&g++<n){i++;if(i>=n)i=NOWI}}
+/* Night for the time bar and chart shading, per forecast hour. Day runs from sunrise rounded down to the hour through sunset rounded up
+   (6:56 AM to 4:52 PM is lit from 6 AM through 5 PM). Several places together use the widest daylight. Scores and best windows keep the
+   forecast's own day flag. Same rule as nightFlags in the iPhone app. */
+function nightHours(wxs){const lit={},T=DATA.times,at=t=>[+t.slice(11,13),+t.slice(14,16)];
+  for(const w of wxs){const q=w.sun;if(!q||!q.d||!q.r||!q.s)continue;q.d.forEach((d,k)=>{if(!q.r[k]||!q.s[k])return;const[a]=at(q.r[k]),[h,m]=at(q.s[k]),b=h+(m>0?1:0);if(!(a<=b))return;
+    const r=lit[d];lit[d]=r?[Math.min(r[0],a),Math.max(r[1],b)]:[a,b]})}
+  const f=wxs.find(w=>w.day);if(!f&&!Object.keys(lit).length)return null;
+  return T.map((t,i)=>{const r=lit[t.slice(0,10)],h=+t.slice(11,13);return r?h<r[0]||h>r[1]:!!f&&f.day[i]===0})}
+const NIGHTS=new WeakMap();
+const nightOf=s=>{if(!s.wx)return[];let v=NIGHTS.get(s.wx);if(!v||v.t!==DATA.times){v={t:DATA.times,n:nightHours([s.wx])||[]};NIGHTS.set(s.wx,v)}return v.n};
+/* The open spot's own hours on its page; the whole coast's everywhere else. */
+let COAST=null;
+const refNight=()=>{if(!DATA)return null;const s=S.sel!=null?DATA.spots[S.sel]:null;if(s&&s.wx&&nightOf(s).length)return nightOf(s);
+  if(!COAST||COAST.d!==DATA)COAST={d:DATA,n:nightHours([...new Set(DATA.spots.filter(x=>x.ok&&x.wx).map(x=>x.wx))])};return COAST.n};
+function playStep(){const n=DATA.times.length,rd=refNight();let i=TI>=n-1?NOWI:TI+1;
+  if(SET.skip&&rd){let g=0;while(rd[i]&&g++<n){i++;if(i>=n)i=NOWI}}
   setTime(i,true)}
 /* Time bar: lighter where it is daylight, darker at night, with clean edges. Stops are placed with the slider thumb's inset so they line up with the thumb. */
-function shadeBar(){const el=$("t");if(!el)return;const rd=refDay();
+function shadeBar(){const el=$("t");if(!el)return;const rd=refNight();
   if(!SET.shade||!rd){el.style.removeProperty("--trk");return}
   const n=DATA.times.length,D="color-mix(in srgb,var(--ink) 52%,transparent)",N="color-mix(in srgb,var(--ink) 10%,transparent)",px=f=>`calc(9px + (100% - 18px) * ${(f/(n-1)).toFixed(5)})`;
-  const st=[];let i=0;while(i<n){const night=rd[i]===0;let j=i;while(j<n&&(rd[j]===0)===night)j++;const a=i===0?0:i-0.5,b=j>=n?n-1:j-0.5,c=night?N:D;
+  const st=[];let i=0;while(i<n){const night=!!rd[i];let j=i;while(j<n&&!!rd[j]===night)j++;const a=i===0?0:i-0.5,b=j>=n?n-1:j-0.5,c=night?N:D;
     st.push(`${c} ${i===0?"0":px(a)}`,`${c} ${j>=n?"100%":px(b)}`);i=j}
   el.style.setProperty("--trk",`linear-gradient(90deg,${st.join(",")})`)}
 function setOpen(){let el=document.getElementById("set");if(!el){el=document.createElement("div");el.id="set";document.body.appendChild(el);el.onclick=e=>{if(e.target===el)setClose()}}
